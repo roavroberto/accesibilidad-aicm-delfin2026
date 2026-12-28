@@ -1,6 +1,6 @@
 # Reporte Final del Proyecto: Accesibilidad al AICM
 
-> **Corrección (diciembre de 2026).** Este reporte se conserva como registro. Las secciones 3.4.3 y 3.4.4 y la conclusión 4.5 usan **datos simulados** y no describen hechos medidos. Tampoco se sostienen la correlación con el IDH (3.3.2, 4.1 y la parte socioeconómica de 4.3) ni la capacidad de los recintos (3.4.2 y 4.4). Las recomendaciones de 5.1 y 5.2 basadas en esos puntos quedan retiradas. Detalle en el [README](../README.md).
+> **Corrección (diciembre de 2026).** Esta es la versión 1.0 y se conserva como registro. La sustituye la [versión 2.0](reporte_final_v2.md). Las secciones 3.4.3 y 3.4.4 y la conclusión 4.5 usan **datos simulados** y no describen hechos medidos. Tampoco se sostienen la correlación con el IDH (3.3.2, 4.1 y la parte socioeconómica de 4.3) ni la capacidad de los recintos (3.4.2 y 4.4). Las recomendaciones de 5.1 y 5.2 basadas en esos puntos quedan retiradas. Detalle en el [README](../README.md).
 
 ## Programa Delfín 2026
 

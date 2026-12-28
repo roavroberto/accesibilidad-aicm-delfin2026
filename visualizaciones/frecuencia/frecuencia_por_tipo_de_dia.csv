@@ -1,0 +1,13 @@
+dia,zona,paradas,pico_media,valle_media,pico_mediana
+Entre semana,Todas,10961,18.2,18.2,10.0
+Entre semana,Menos de 10 km,3478,23.7,23.5,12.0
+Entre semana,De 10 a 20 km,5788,18.0,18.0,11.2
+Entre semana,20 km o más,1695,7.6,7.7,4.4
+Sábado,Todas,10938,16.7,16.7,7.5
+Sábado,Menos de 10 km,3477,21.7,21.5,12.0
+Sábado,De 10 a 20 km,5766,16.7,16.8,8.1
+Sábado,20 km o más,1695,6.7,6.8,3.8
+Domingo,Todas,10886,16.2,16.3,7.5
+Domingo,Menos de 10 km,3475,20.9,21.0,10.0
+Domingo,De 10 a 20 km,5726,16.4,16.4,7.5
+Domingo,20 km o más,1685,6.2,6.3,3.2

@@ -5,6 +5,9 @@ Análisis de Horas Pico vs. Horas Valle - Accesibilidad al AICM (Versión 2)
 Programa Delfín 2026 - Accesibilidad al AICM
 
 Usa frequencies.txt para calcular la frecuencia de servicio por período del día.
+
+SUSTITUIDO por frecuencia_por_tipo_de_dia.py: esta versión suma los servicios de
+entre semana, sábado y domingo en una sola cifra. Se conserva como registro.
 """
 
 import pandas as pd
