@@ -83,7 +83,7 @@ def leer(contaminante):
     tablas = []
     for anio in CARRERAS:
         with zipfile.ZipFile(DATOS / f'{anio % 100:02d}RAMA.zip') as z:
-            t = pd.read_excel(io.BytesIO(z.read(f'{anio}{contaminante}.xls')))
+            t = pd.read_excel(io.BytesIO(z.read(f'{anio}{contaminante}.xls')), engine='calamine')
         t.columns = [str(c).strip() for c in t.columns]
         # HORA va de 1 a 24; la hora 1 es de 00:00 a 01:00
         t.index = pd.to_datetime(t.pop('FECHA')) + pd.to_timedelta(t.pop('HORA') - 1, unit='h')
