@@ -18,6 +18,7 @@ Autores: Roberto Alfonso Rojas Ávila.
 | Tiempo y velocidad al AICM | GTFS, solo rutas directas (162 paradas con velocidad válida) | Solo con sus límites |
 | Datos socioeconómicos | Valores aproximados escritos en el código, sin fuente verificada | No |
 | Contaminación en la F1, 2015 a 2025 | Mediciones por hora del SIMAT | Sí, con sus límites |
+| Entradas al Metro en la F1, 2021 a 2026 | Datos abiertos del Metro, por día y estación | Sí, con sus límites |
 | Series de viajes y anomalías | **Simulado** | No |
 
 ## Contaminación en el fin de semana de la F1
@@ -43,6 +44,26 @@ Autores: Roberto Alfonso Rojas Ávila.
 - El clima solo se descuenta de forma indirecta, con las estaciones lejanas.
 - 2026 no está incluido: al descargar los datos, terminaban el 31 de octubre, un día antes de la carrera.
 
+## Entradas al Metro en el fin de semana de la F1
+
+**La F1 casi duplica las entradas al Metro junto al Autódromo, y no se observa un cambio claro en la estación del aeropuerto.** Seis carreras (2021 a 2026), de viernes a domingo:
+
+| Zona | Cambio medio | Intervalo de 95 % | Entradas adicionales por carrera |
+|---|---|---|---|
+| **Velódromo, Ciudad Deportiva y Puebla** | +90 % | +69 % a +113 % | unas 110,000 |
+| Terminal Aérea | +1 % | −3 % a +5 % | sin cambio claro |
+
+![Cambio en las entradas al Metro por carrera](visualizaciones/f1_metro/efecto_f1_metro.png)
+
+**Método.** Cada día de la carrera se compara con la mediana del mismo día de la semana en las cuatro semanas anteriores y las cuatro posteriores, ajustada por el cambio del resto de la red (estaciones abiertas todo el periodo, sin las Líneas 5 y 9). Las reglas se fijaron antes de calcular. Sin las fechas del Corona Capital, que se hace en el mismo recinto, el resultado junto al Autódromo es +91 %.
+
+**Límites**
+
+- Se cuentan entradas, no personas: quien viaja varios días o hace varios viajes cuenta varias veces.
+- Solo se registran las entradas a cada estación. Reflejan más el regreso de la carrera que la llegada.
+- Que Terminal Aérea no cambie no significa que llegar al aeropuerto tome el mismo tiempo. Eso no se mide aquí.
+- Son seis carreras: el archivo publicado empieza en 2021.
+
 ## Resultados con datos del GTFS
 
 - **Cobertura:** 11,362 paradas analizadas.
@@ -61,7 +82,7 @@ Autores: Roberto Alfonso Rojas Ávila.
 Muestran el método y las visualizaciones. **No describen lo que ocurrió.**
 
 - **Contaminación en eventos** (`analisis_eventos_contaminacion.py`): valores base con ruido aleatorio y un aumento fijado en el código. Lo sustituye el análisis de la F1 con datos reales.
-- **Series de viajes** (`analisis_series_temporales.py`): la hora pico, el día más activo y las anomalías se definieron al generar la serie.
+- **Series de viajes** (`analisis_series_temporales.py`): la hora pico, el día más activo y las anomalías se definieron al generar la serie. Para la F1, la sustituye el análisis del Metro con datos reales.
 
 Los mapas simulados de contaminación y de tiempos de viaje se retiraron en diciembre de 2026. Siguen en el historial de Git.
 
@@ -89,10 +110,11 @@ Los datos no están en el repositorio. Descarga el GTFS del [portal de Datos Abi
 streamlit run codigo/dashboard_streamlit.py
 ```
 
-Para repetir el análisis de la F1, este comando descarga los datos del SIMAT (unos 36 MB) y genera la gráfica, el mapa y las tablas:
+Para repetir los análisis de la F1, estos comandos descargan los datos del SIMAT (unos 36 MB) y del Metro (unos 21 MB) y generan las gráficas, el mapa y las tablas:
 
 ```bash
 python codigo/efecto_f1_contaminacion.py --descargar
+python codigo/efecto_f1_metro.py --descargar
 ```
 
 ## Estructura
@@ -104,12 +126,14 @@ python codigo/efecto_f1_contaminacion.py --descargar
 
 ## Pendientes
 
-1. Agregar la carrera de 2026 cuando el [SIMAT](https://www.aire.cdmx.gob.mx/) publique los datos, y repetir el análisis con el Vive Latino.
+1. Agregar la carrera de 2026 al análisis de contaminación cuando el [SIMAT](https://www.aire.cdmx.gob.mx/) publique los datos, y repetir el análisis con el Vive Latino.
 2. Usar datos socioeconómicos oficiales, con fuente y año.
 3. Calcular tiempos con transbordos.
 4. Repetir el análisis de cobertura con los límites reales de la ciudad.
 5. Asignar las paradas por los límites oficiales de las alcaldías.
 
 Datos de contaminación: Sistema de Monitoreo Atmosférico de la Ciudad de México (SIMAT), red RAMA. Coordenadas de estaciones: [Zenodo 4543547](https://zenodo.org/record/4543547).
+
+Datos del Metro: [Afluencia diaria del Metro CDMX](https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx), Portal de Datos Abiertos de la CDMX.
 
 Mapas base: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).
