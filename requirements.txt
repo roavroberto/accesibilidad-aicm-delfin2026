@@ -1,4 +1,3 @@
-contourpy
 folium
 geopandas
 geovoronoi
@@ -13,3 +12,4 @@ seaborn
 shapely
 streamlit
 streamlit-folium
+xlrd

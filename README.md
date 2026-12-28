@@ -17,9 +17,31 @@ Autores: Roberto Alfonso Rojas Ávila.
 | Frecuencia en hora pico y valle | GTFS (`frequencies.txt`) | Sí, como servicio programado |
 | Tiempo y velocidad al AICM | GTFS, solo rutas directas (162 paradas con velocidad válida) | Solo con sus límites |
 | Datos socioeconómicos | Valores aproximados escritos en el código, sin fuente verificada | No |
-| Contaminación durante eventos | **Simulado** | No |
+| Contaminación en la F1, 2015 a 2025 | Mediciones por hora del SIMAT | Sí, con sus límites |
 | Series de viajes y anomalías | **Simulado** | No |
-| Tiempos de viaje durante eventos | **Simulado**, con un modelo de congestión propio | No |
+
+## Contaminación en el fin de semana de la F1
+
+**No se observa un aumento claro de contaminación en las estaciones cercanas al Autódromo.** Promedio de 10 carreras (2015 a 2025, sin 2020):
+
+| Contaminante | Nivel normal | Cambio medio | Intervalo de 95 % |
+|---|---|---|---|
+| **PM2.5 (principal)** | 20.1 µg/m³ | −0.7 | −1.6 a +0.2 |
+| PM10 | 37.4 µg/m³ | −1.0 | −3.3 a +1.4 |
+| NO2 | 26.0 ppb | +0.2 | −1.1 a +1.6 |
+| CO | 0.53 ppm | −0.02 | −0.06 a +0.02 |
+
+![Cambio de PM2.5 por carrera](visualizaciones/f1_contaminacion/efecto_f1_pm25.png)
+
+**Método.** Se compara el promedio de viernes a domingo de la carrera con las cuatro semanas anteriores y las cuatro posteriores, y se resta el cambio de las estaciones a más de 10 km. Las cercanas son las que están a menos de 9 km. Las reglas se fijaron antes de calcular. En 2020, sin carrera, el mismo cálculo da −0.9 µg/m³ de PM2.5.
+
+**Límites**
+
+- La estación más cercana está a casi 4 km: no se mide lo que ocurre junto a la pista ni en sus accesos.
+- Son 10 carreras, y en 2024 y 2025 solo hubo dos estaciones cercanas con PM2.5.
+- El promedio de tres días puede ocultar picos de pocas horas.
+- El clima solo se descuenta de forma indirecta, con las estaciones lejanas.
+- 2026 no está incluido: al descargar los datos, terminaban el 31 de octubre, un día antes de la carrera.
 
 ## Resultados con datos del GTFS
 
@@ -38,13 +60,14 @@ Autores: Roberto Alfonso Rojas Ávila.
 
 Muestran el método y las visualizaciones. **No describen lo que ocurrió.**
 
-- **Contaminación** (`analisis_eventos_contaminacion.py`): valores base con ruido aleatorio y un aumento por evento fijado en el código. Los incrementos son un supuesto de entrada, no un resultado.
+- **Contaminación en eventos** (`analisis_eventos_contaminacion.py`): valores base con ruido aleatorio y un aumento fijado en el código. Lo sustituye el análisis de la F1 con datos reales.
 - **Series de viajes** (`analisis_series_temporales.py`): la hora pico, el día más activo y las anomalías se definieron al generar la serie.
-- **Tiempos durante eventos** (`mapas_accesibilidad_eventos.py`): aplican un factor de congestión inventado sobre una velocidad supuesta de 15 km/h para todas las paradas.
+
+Los mapas simulados de contaminación y de tiempos de viaje se retiraron en diciembre de 2026. Siguen en el historial de Git.
 
 ## Conclusiones retiradas
 
-- **"Los eventos masivos duplican la contaminación":** proviene de datos simulados.
+- **"Los eventos masivos duplican la contaminación":** provenía de datos simulados. Las mediciones no muestran un aumento claro en la F1.
 - **"El transporte es 1.9 veces más lento donde hay menor IDH":** compara solo seis alcaldías, la correlación no es significativa (r = 0.56, n = 6, p ≈ 0.24) y los valores de IDH no tienen fuente verificada.
 - **"El 78.7 % del área son desiertos de transporte":** el área era un rectángulo de 4,800 km², mucho mayor que la ciudad, con zonas que el análisis no cubre.
 - **"Cuauhtémoc concentra el 62 % de las paradas":** el conteo suma más paradas de las que existen.
@@ -66,6 +89,12 @@ Los datos no están en el repositorio. Descarga el GTFS del [portal de Datos Abi
 streamlit run codigo/dashboard_streamlit.py
 ```
 
+Para repetir el análisis de la F1, este comando descarga los datos del SIMAT (unos 36 MB) y genera la gráfica, el mapa y las tablas:
+
+```bash
+python codigo/efecto_f1_contaminacion.py --descargar
+```
+
 ## Estructura
 
 - `codigo/`: scripts de procesamiento, análisis y mapas
@@ -75,10 +104,12 @@ streamlit run codigo/dashboard_streamlit.py
 
 ## Pendientes
 
-1. Sustituir la contaminación simulada por mediciones del [SIMAT](https://www.aire.cdmx.gob.mx/).
+1. Agregar la carrera de 2026 cuando el [SIMAT](https://www.aire.cdmx.gob.mx/) publique los datos, y repetir el análisis con el Vive Latino.
 2. Usar datos socioeconómicos oficiales, con fuente y año.
 3. Calcular tiempos con transbordos.
 4. Repetir el análisis de cobertura con los límites reales de la ciudad.
 5. Asignar las paradas por los límites oficiales de las alcaldías.
+
+Datos de contaminación: Sistema de Monitoreo Atmosférico de la Ciudad de México (SIMAT), red RAMA. Coordenadas de estaciones: [Zenodo 4543547](https://zenodo.org/record/4543547).
 
 Mapas base: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).
