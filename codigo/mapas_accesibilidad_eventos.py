@@ -13,6 +13,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 import folium
+from aviso_simulacion import agregar_aviso, CONGESTION
 from folium.plugins import HeatMap
 import warnings
 warnings.filterwarnings('ignore')
@@ -139,7 +140,7 @@ def generar_mapa_accesibilidad(evento, paradas, periodo='durante'):
     mapa = folium.Map(
         location=[AICM_LAT, AICM_LON],
         zoom_start=11,
-        tiles='CartoDB positron'
+        tiles='OpenStreetMap'
     )
     
     # Calcular tiempos de viaje para cada parada
@@ -236,6 +237,7 @@ def guardar_mapa(mapa, evento, periodo):
     """Guarda el mapa en formato HTML"""
     nombre_archivo = f"accesibilidad_{evento['nombre'].replace(' ', '_')}_{periodo}.html"
     MAPAS_ACC_DIR.mkdir(parents=True, exist_ok=True)
+    agregar_aviso(mapa, CONGESTION)
     mapa.save(MAPAS_ACC_DIR / nombre_archivo)
     print(f"✓ Mapa guardado: {MAPAS_ACC_DIR / nombre_archivo}")
 

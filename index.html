@@ -119,6 +119,9 @@
         .badge-despues { background: #f8d7da; color: #721c24; }
         .badge-principal { background: #667eea; color: white; }
         
+        .aviso { background:#fff3cd; border-left:4px solid #d39e00; color:#5c4400; padding:15px; margin-bottom:20px; border-radius:5px; line-height:1.5; }
+        .badge-sim { background:#fff3cd; color:#5c4400; border:1px solid #d39e00; }
+        
         .footer {
             background: #f8f9fa;
             padding: 30px;
@@ -157,10 +160,11 @@
         </div>
         
         <div class="content">
+            <div class="aviso"><strong>Qué es real y qué es simulado.</strong> El mapa principal usa el GTFS de la CDMX. Los mapas de contaminación y de eventos masivos son ejercicios con datos simulados: no son mediciones y sus cifras no deben citarse como resultados.</div>
             <div class="section">
                 <h2>📍 Mapa Principal de Accesibilidad</h2>
                 <div class="section-description">
-                    <p>Mapa interactivo con las 11,362 paradas de transporte público de la CDMX, mostrando tiempos de viaje, distancias y velocidades al Aeropuerto Internacional de la Ciudad de México (AICM).</p>
+                    <p>Mapa interactivo con las 11,362 paradas de transporte público de la CDMX, con su distancia al AICM. El tiempo y la velocidad solo existen para paradas con ruta directa al aeropuerto.</p>
                 </div>
                 <div class="map-grid">
                     <a href="visualizaciones/mapa_interactivo_accesibilidad_aicm.html" class="map-card">
@@ -172,135 +176,135 @@
             </div>
             
             <div class="section">
-                <h2>🌫️ Mapas Geográficos de Contaminación</h2>
-                <div class="section-description">
-                    <p>Mapas que muestran cómo la contaminación (PM2.5) se distribuye y expande espacialmente alrededor del AICM antes, durante y después de eventos masivos. La contaminación se visualiza como una "nube" que crece durante los eventos.</p>
+                <h2>🌫️ Simulación: contaminación alrededor de un evento</h2>
+                <div class="aviso">
+                    <p><strong>Datos simulados.</strong> El aumento durante el evento se definió en el código; estos mapas muestran cómo se vería ese supuesto, no lo que ocurrió.</p>
                 </div>
                 <div class="map-grid">
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Concierto_Foro_Sol_antes.html" class="map-card">
                         <h3>Concierto Foro Sol - Antes</h3>
-                        <p>Contaminación base antes del concierto (65,000 asistentes). Niveles normales de PM2.5.</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Concierto_Foro_Sol_durante.html" class="map-card">
                         <h3>Concierto Foro Sol - Durante</h3>
-                        <p>Expansión de la contaminación durante el concierto. Incremento de +76% en PM2.5.</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Concierto_Foro_Sol_despues.html" class="map-card">
                         <h3>Concierto Foro Sol - Después</h3>
-                        <p>Contaminación residual después del concierto. Dispersión gradual.</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Gran_Premio_F1_antes.html" class="map-card">
                         <h3>Gran Premio F1 - Antes</h3>
-                        <p>Contaminación base antes del Gran Premio (80,000 asistentes). Niveles normales.</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Gran_Premio_F1_durante.html" class="map-card">
                         <h3>Gran Premio F1 - Durante</h3>
-                        <p>Máxima expansión de contaminación durante el evento. Incremento de +109% en PM2.5.</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Gran_Premio_F1_despues.html" class="map-card">
                         <h3>Gran Premio F1 - Después</h3>
-                        <p>Contaminación residual significativa después del evento.</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Temporada_Decembrina_antes.html" class="map-card">
                         <h3>Temporada Decembrina - Antes</h3>
-                        <p>Contaminación base antes de la temporada (30,000 asistentes).</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Temporada_Decembrina_durante.html" class="map-card">
                         <h3>Temporada Decembrina - Durante</h3>
-                        <p>Incremento moderado de contaminación durante la temporada. +43% en PM2.5.</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_geograficos_contaminacion/mapa_geografico_Temporada_Decembrina_despues.html" class="map-card">
                         <h3>Temporada Decembrina - Después</h3>
-                        <p>Recuperación gradual a niveles normales después de la temporada.</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                 </div>
             </div>
             
             <div class="section">
-                <h2>🚗 Mapas de Accesibilidad durante Eventos</h2>
-                <div class="section-description">
-                    <p>Mapas que muestran cómo los tiempos de viaje al AICM se ven afectados por la congestión vehicular durante eventos masivos. Colores: verde = buena accesibilidad, rojo = mala accesibilidad.</p>
+                <h2>🚗 Simulación: tiempos de viaje durante eventos</h2>
+                <div class="aviso">
+                    <p><strong>Datos simulados.</strong> Los tiempos salen de una velocidad supuesta y de un modelo de congestión inventado. No hay mediciones de tráfico durante eventos.</p>
                 </div>
                 <div class="map-grid">
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Concierto_Foro_Sol_antes.html" class="map-card">
                         <h3>Concierto Foro Sol - Antes</h3>
-                        <p>Tiempos de viaje normales antes del concierto. Promedio: 53 minutos.</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Concierto_Foro_Sol_durante.html" class="map-card">
                         <h3>Concierto Foro Sol - Durante</h3>
-                        <p>Congestión durante el concierto. Incremento de +5.3% en tiempos de viaje.</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Concierto_Foro_Sol_despues.html" class="map-card">
                         <h3>Concierto Foro Sol - Después</h3>
-                        <p>Recuperación gradual de la accesibilidad después del evento.</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Gran_Premio_F1_antes.html" class="map-card">
                         <h3>Gran Premio F1 - Antes</h3>
-                        <p>Tiempos de viaje normales antes del Gran Premio. Promedio: 53 minutos.</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Gran_Premio_F1_durante.html" class="map-card">
                         <h3>Gran Premio F1 - Durante</h3>
-                        <p>Máxima congestión durante el evento. Incremento de +8.3% en tiempos de viaje.</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Gran_Premio_F1_despues.html" class="map-card">
                         <h3>Gran Premio F1 - Después</h3>
-                        <p>Congestión residual después del evento. Recuperación gradual.</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Temporada_Decembrina_antes.html" class="map-card">
                         <h3>Temporada Decembrina - Antes</h3>
-                        <p>Tiempos de viaje normales antes de la temporada.</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Temporada_Decembrina_durante.html" class="map-card">
                         <h3>Temporada Decembrina - Durante</h3>
-                        <p>Incremento moderado durante la temporada. +2.4% en tiempos de viaje.</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_accesibilidad_eventos/accesibilidad_Temporada_Decembrina_despues.html" class="map-card">
                         <h3>Temporada Decembrina - Después</h3>
-                        <p>Recuperación casi completa después de la temporada.</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                 </div>
             </div>
             
             <div class="section">
-                <h2>📊 Mapas de Contaminación por Evento (Separados por Período)</h2>
-                <div class="section-description">
-                    <p>Mapas interactivos que muestran la evolución de la contaminación (PM2.5) antes, durante y después de eventos masivos. Cada período se muestra en un mapa independiente para mayor claridad visual.</p>
+                <h2>📊 Simulación: contaminación por evento y período</h2>
+                <div class="aviso">
+                    <p><strong>Datos simulados.</strong> Las series de PM2.5 se generaron con valores base y ruido aleatorio, más un aumento fijado a mano para cada evento. Las estaciones están ubicadas en el mapa, pero sus valores no son lecturas reales.</p>
                 </div>
                 
                 <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">🎵 Concierto Foro Sol (65,000 asistentes)</h3>
                 <div class="map-grid">
                     <a href="visualizaciones/mapas_contaminacion/mapa_Concierto_Foro_Sol_antes.html" class="map-card">
                         <h3>Antes del Evento</h3>
-                        <p>Contaminación base 7 días previos al concierto. PM2.5 promedio: 29.2 µg/m³</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_contaminacion/mapa_Concierto_Foro_Sol_durante.html" class="map-card">
                         <h3>Durante el Evento</h3>
-                        <p>Contaminación durante el concierto. PM2.5 promedio: 51.5 µg/m³ (+76%)</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_contaminacion/mapa_Concierto_Foro_Sol_despues.html" class="map-card">
                         <h3>Después del Evento</h3>
-                        <p>Contaminación 7 días posteriores. PM2.5 promedio: 28.1 µg/m³ (recuperación)</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                 </div>
                 
@@ -308,18 +312,18 @@
                 <div class="map-grid">
                     <a href="visualizaciones/mapas_contaminacion/mapa_Gran_Premio_F1_antes.html" class="map-card">
                         <h3>Antes del Evento</h3>
-                        <p>Contaminación base 7 días previos al Gran Premio. PM2.5 promedio: 28.6 µg/m³</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_contaminacion/mapa_Gran_Premio_F1_durante.html" class="map-card">
                         <h3>Durante el Evento</h3>
-                        <p>Contaminación durante el Gran Premio. PM2.5 promedio: 59.8 µg/m³ (+109%)</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_contaminacion/mapa_Gran_Premio_F1_despues.html" class="map-card">
                         <h3>Después del Evento</h3>
-                        <p>Contaminación 7 días posteriores. PM2.5 promedio: 28.6 µg/m³ (recuperación completa)</p>
-                        <span class="badge badge-despues">Después</span>
+                        <p>Escenario del modelo después del evento.</p>
+                        <span class="badge badge-despues">Después</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                 </div>
                 
@@ -327,19 +331,19 @@
                 <div class="map-grid">
                     <a href="visualizaciones/mapas_contaminacion/mapa_Temporada_Decembrina_antes.html" class="map-card">
                         <h3>Antes del Evento</h3>
-                        <p>Contaminación base 7 días previos a la temporada. PM2.5 promedio: 28.5 µg/m³</p>
-                        <span class="badge badge-antes">Antes</span>
+                        <p>Escenario base del modelo, antes del evento.</p>
+                        <span class="badge badge-antes">Antes</span> <span class="badge badge-sim">Simulado</span>
                     </a>
                     <a href="visualizaciones/mapas_contaminacion/mapa_Temporada_Decembrina_durante.html" class="map-card">
                         <h3>Durante el Evento</h3>
-                        <p>Contaminación durante la temporada. PM2.5 promedio: 40.8 µg/m³ (+43%)</p>
-                        <span class="badge badge-durante">Durante</span>
+                        <p>Escenario del modelo con el efecto del evento.</p>
+                        <span class="badge badge-durante">Durante</span> <span class="badge badge-sim">Simulado</span>
                     </a>
-                    <a href="visualizaciones/mapas_contaminacion/mapa_Temporada_Decembrina_despues.html" class="map-card" style="opacity: 0.5;">
+                    <div class="map-card" style="opacity:0.6;">
                         <h3>Después del Evento</h3>
-                        <p>No disponible (el evento ocurre a finales de año, sin datos posteriores en el dataset)</p>
-                        <span class="badge badge-despues">No disponible</span>
-                    </a>
+                        <p>No se generó: la serie simulada termina con el año.</p>
+                        <span class="badge badge-despues">No disponible</span> <span class="badge badge-sim">Simulado</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -349,7 +353,7 @@
             <p>Laboratorio de Inteligencia Artificial Geoespacial - UPIITA IPN</p>
             <p>Roberto Alfonso Rojas Ávila</p>
             <p style="margin-top: 15px;">
-                <a href="https://github.com/roberto-rojas/Programa_Delfin" target="_blank">Ver Repositorio en GitHub</a>
+                <a href="https://github.com/roavroberto/accesibilidad-aicm-delfin2026" target="_blank">Ver Repositorio en GitHub</a>
             </p>
         </div>
     </div>

@@ -1,0 +1,14 @@
+folium
+geopandas
+geovoronoi
+matplotlib
+networkx
+numpy
+osmnx
+pandas
+requests
+scipy
+seaborn
+shapely
+streamlit
+streamlit-folium

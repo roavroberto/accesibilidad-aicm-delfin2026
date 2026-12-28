@@ -8,6 +8,7 @@ Genera mapas con HeatMap real en lugar de círculos simples
 import pandas as pd
 import numpy as np
 import folium
+from aviso_simulacion import agregar_aviso, CONTAMINACION
 from folium import plugins
 from pathlib import Path
 
@@ -87,7 +88,7 @@ def generar_mapa_interactivo_corregido(evento, ventanas):
     mapa = folium.Map(
         location=[AICM_LAT, AICM_LON],
         zoom_start=12,
-        tiles='CartoDB positron'
+        tiles='OpenStreetMap'
     )
     
     # Marcadores
@@ -181,6 +182,7 @@ def generar_mapa_interactivo_corregido(evento, ventanas):
     
     # Guardar
     nombre = f"mapa_interactivo_{evento['nombre'].replace(' ', '_')}.html"
+    agregar_aviso(mapa, CONTAMINACION)
     mapa.save(MAPAS_DIR / nombre)
     print(f"✓ Guardado: {nombre}")
 

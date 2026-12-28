@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from datetime import datetime, timedelta
 import folium
+from aviso_simulacion import agregar_aviso, CONTAMINACION
 from folium.plugins import HeatMap
 import warnings
 warnings.filterwarnings('ignore')
@@ -207,7 +208,7 @@ def generar_mapa_geografico(evento, df_contaminacion, periodo='durante'):
     mapa = folium.Map(
         location=[AICM_LAT, AICM_LON],
         zoom_start=11,
-        tiles='CartoDB positron'
+        tiles='OpenStreetMap'
     )
     
     # Generar rejilla de puntos
@@ -296,6 +297,7 @@ def guardar_mapa(mapa, evento, periodo):
     """Guarda el mapa en formato HTML"""
     nombre_archivo = f"mapa_geografico_{evento['nombre'].replace(' ', '_')}_{periodo}.html"
     MAPAS_GEO_DIR.mkdir(parents=True, exist_ok=True)
+    agregar_aviso(mapa, CONTAMINACION)
     mapa.save(MAPAS_GEO_DIR / nombre_archivo)
     print(f"✓ Mapa guardado: {MAPAS_GEO_DIR / nombre_archivo}")
 

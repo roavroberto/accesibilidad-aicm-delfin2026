@@ -1,4 +1,7 @@
 # Hallazgos de la Semana 4 - Programa Delfín 2026
+
+> **Corrección (diciembre de 2026).** Las conclusiones sobre velocidad e IDH quedan retiradas: comparan solo seis alcaldías, la correlación no es significativa y los datos socioeconómicos no tienen fuente verificada. Detalle en el [README](../README.md).
+
 ## Análisis Avanzado de Accesibilidad al AICM
 ### Roberto Rojas Avila
 

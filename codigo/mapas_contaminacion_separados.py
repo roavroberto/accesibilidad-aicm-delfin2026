@@ -8,6 +8,7 @@ Genera mapas individuales para antes, durante y después de cada evento
 import pandas as pd
 import numpy as np
 import folium
+from aviso_simulacion import agregar_aviso, CONTAMINACION
 from folium import plugins
 from pathlib import Path
 from datetime import timedelta
@@ -94,7 +95,7 @@ def generar_mapa_periodo(evento, periodo, datos):
     mapa = folium.Map(
         location=[AICM_LAT, AICM_LON],
         zoom_start=12,
-        tiles='CartoDB positron'
+        tiles='OpenStreetMap'
     )
     
     # Marcadores
@@ -185,6 +186,7 @@ def generar_mapa_periodo(evento, periodo, datos):
     
     # Guardar
     nombre = f"mapa_{evento['nombre'].replace(' ', '_')}_{periodo}.html"
+    agregar_aviso(mapa, CONTAMINACION)
     mapa.save(MAPAS_DIR / nombre)
     print(f"    ✓ Guardado: {nombre}")
 

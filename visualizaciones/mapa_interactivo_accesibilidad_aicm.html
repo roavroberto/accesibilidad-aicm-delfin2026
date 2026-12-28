@@ -163,27 +163,9 @@
             );
         
     
-            tile_layer_cb06141866731b92bc6c7a038bdd6260.addTo(map_efa1ba5ae8f10e6b66fbf145fdda8219);
+            
         
     
-            var tile_layer_f446d424cd1d438a6a8e3b652e7278da = L.tileLayer(
-                "https://{s}.tile.thunderforest.com/transport/{z}/{x}/{y}.png?apikey=6170aad10dfd42a38d4d8c709a536f38",
-                {
-  "minZoom": 0,
-  "maxZoom": 18,
-  "maxNativeZoom": 18,
-  "noWrap": false,
-  "attribution": "Thunderforest Transport",
-  "subdomains": "abc",
-  "detectRetina": false,
-  "tms": false,
-  "opacity": 1,
-}
-
-            );
-        
-    
-            tile_layer_f446d424cd1d438a6a8e3b652e7278da.addTo(map_efa1ba5ae8f10e6b66fbf145fdda8219);
         
     
             var feature_group_ce136d9d585082940ae9b54891eac02c = L.featureGroup(
@@ -265483,7 +265465,7 @@
         
     
     
-            feature_group_9ad586864c6f64f8a6521962f398b4a1.addTo(map_efa1ba5ae8f10e6b66fbf145fdda8219);
+            
         
     
             var feature_group_f59c8ddbbd294be3f8ea05894b53658d = L.featureGroup(
@@ -269218,7 +269200,7 @@
         
     
     
-            feature_group_f59c8ddbbd294be3f8ea05894b53658d.addTo(map_efa1ba5ae8f10e6b66fbf145fdda8219);
+            
         
     
             var marker_f76464171070e712ba440935def78662 = L.marker(
@@ -269316,5 +269298,11 @@
     
                 marker_f44eee056f01c515079708fc95af3411.setIcon(icon_31d8429ea5e65f86571b4e4cac588c35);
             
+
+            L.control.layers(
+                {"Calles": tile_layer_2bd836a84546398890cc52a87ac1c7b0, "Satélite": tile_layer_cb06141866731b92bc6c7a038bdd6260},
+                {"Distancia al AICM": feature_group_ce136d9d585082940ae9b54891eac02c, "Tiempo de viaje": feature_group_9ad586864c6f64f8a6521962f398b4a1, "Velocidad promedio": feature_group_f59c8ddbbd294be3f8ea05894b53658d},
+                {"position": "topright", "collapsed": false}
+            ).addTo(map_efa1ba5ae8f10e6b66fbf145fdda8219);
 </script>
 </html>

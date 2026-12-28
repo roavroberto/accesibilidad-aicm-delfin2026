@@ -1,5 +1,8 @@
 # Mapas Geográficos de Contaminación - AICM
 
+> **Datos simulados.** Estos mapas salen de un modelo inventado, no de mediciones. Detalle en el [README principal](../../README.md).
+
+
 ## 🗺️ Cómo ver los mapas interactivos
 
 ### Opción 1: Ver directamente en tu navegador (RECOMENDADO)

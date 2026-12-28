@@ -97,16 +97,8 @@ def crear_mapa_base():
         attr='Esri World Imagery',
         name='Satélite',
         overlay=False,
-        control=True
-    ).add_to(mapa)
-    
-    # Agregar tile de transporte
-    folium.TileLayer(
-        tiles='https://{s}.tile.thunderforest.com/transport/{z}/{x}/{y}.png?apikey=6170aad10dfd42a38d4d8c709a536f38',
-        attr='Thunderforest Transport',
-        name='Transporte',
-        overlay=False,
-        control=True
+        control=True,
+        show=False
     ).add_to(mapa)
     
     print("  ✓ Mapa base creado")
@@ -209,7 +201,7 @@ def agregar_capa_tiempos(mapa, paradas):
         return
     
     # Crear grupo de características
-    grupo = folium.FeatureGroup(name='Tiempo de Viaje', overlay=True, control=True)
+    grupo = folium.FeatureGroup(name='Tiempo de Viaje', overlay=True, control=True, show=False)
     
     # Agregar marcadores
     for idx, row in paradas_con_tiempo.iterrows():
@@ -252,7 +244,7 @@ def agregar_capa_velocidades(mapa, paradas):
         return
     
     # Crear grupo de características
-    grupo = folium.FeatureGroup(name='Velocidad Promedio', overlay=True, control=True)
+    grupo = folium.FeatureGroup(name='Velocidad Promedio', overlay=True, control=True, show=False)
     
     # Agregar marcadores
     for idx, row in paradas_con_vel.iterrows():
@@ -372,6 +364,7 @@ def guardar_mapa(mapa):
     VIZ_DIR.mkdir(parents=True, exist_ok=True)
     output_path = VIZ_DIR / "mapa_interactivo_accesibilidad_aicm.html"
     
+    folium.LayerControl(position='topright', collapsed=False).add_to(mapa)
     mapa.save(output_path)
     
     print(f"  ✓ Mapa guardado: {output_path}")

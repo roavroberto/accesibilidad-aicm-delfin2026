@@ -15,6 +15,7 @@ import seaborn as sns
 from pathlib import Path
 from datetime import datetime, timedelta
 import folium
+from aviso_simulacion import agregar_aviso, CONTAMINACION
 from folium import plugins
 import warnings
 warnings.filterwarnings('ignore')
@@ -198,7 +199,7 @@ def generar_mapa_geografico_interactivo(evento, ventanas):
     mapa = folium.Map(
         location=[AICM_LAT, AICM_LON],
         zoom_start=11,
-        tiles='CartoDB positron'
+        tiles='OpenStreetMap'
     )
     
     # Agregar marcador del AICM
@@ -290,6 +291,7 @@ def generar_mapa_geografico_interactivo(evento, ventanas):
     
     # Guardar mapa
     nombre_archivo = f"mapa_interactivo_{evento['nombre'].replace(' ', '_')}.html"
+    agregar_aviso(mapa, CONTAMINACION)
     mapa.save(MAPAS_DIR / nombre_archivo)
     print(f"✓ Mapa interactivo guardado: {MAPAS_DIR / nombre_archivo}")
 

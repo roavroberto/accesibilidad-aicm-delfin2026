@@ -53,6 +53,15 @@
     <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
 </head>
 <body>
+
+<div id="aviso-simulacion" style="position:fixed; top:10px; left:60px; right:60px;
+     max-width:640px; margin:0 auto; z-index:9999; background:#fff3cd; color:#5c4400;
+     border:2px solid #d39e00; border-radius:6px; padding:8px 12px;
+     font:14px/1.35 sans-serif; text-align:center;">
+  <b>DATOS SIMULADOS.</b> Los tiempos de viaje salen de un modelo con velocidad y congestión supuestas, no de mediciones.
+</div>
+<style>.leaflet-tile-pane { filter: grayscale(1) brightness(1.05); }</style>
+
     
     
     <div style="position: fixed; 
@@ -100,13 +109,13 @@
         
     
             var tile_layer_12410fbf014084d51ae2b8d24edef7b2 = L.tileLayer(
-                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
-  "maxZoom": 20,
-  "maxNativeZoom": 20,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
   "noWrap": false,
-  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
   "subdomains": "abcd",
   "detectRetina": false,
   "tms": false,
