@@ -1,3 +1,4 @@
+contourpy
 folium
 geopandas
 geovoronoi

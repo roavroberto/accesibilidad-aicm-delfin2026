@@ -15,7 +15,7 @@ from pathlib import Path
 from datetime import datetime, timedelta
 import folium
 from aviso_simulacion import agregar_aviso, CONTAMINACION
-from folium.plugins import HeatMap
+from capa_contornos import COLORES, agregar_contornos, leyenda, rejilla
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -28,6 +28,10 @@ MAPAS_GEO_DIR = VIZ_DIR / "mapas_geograficos_contaminacion"
 # Coordenadas del AICM
 AICM_LAT = 19.43531
 AICM_LON = -99.08367
+
+# Mismos intervalos en todos los períodos, para poder compararlos (µg/m³)
+NIVELES = [30, 50, 70, 90, 110, 130]
+LIMITES = (19.25, 19.60, -99.30, -98.90)
 
 # Estaciones del SIMAT cercanas al AICM
 ESTACIONES_SIMAT = {
@@ -90,28 +94,6 @@ def cargar_datos():
     
     return df_contaminacion
 
-def generar_rejilla_puntos():
-    """Genera una rejilla de puntos sobre la CDMX"""
-    print("\nGenerando rejilla de puntos sobre la CDMX...")
-    
-    # Límites aproximados de la CDMX
-    lat_min, lat_max = 19.25, 19.55
-    lon_min, lon_max = -99.30, -98.95
-    
-    # Crear rejilla 60x60 = 3,600 puntos
-    lats = np.linspace(lat_min, lat_max, 60)
-    lons = np.linspace(lon_min, lon_max, 60)
-    
-    rejilla = []
-    for lat in lats:
-        for lon in lons:
-            rejilla.append({'lat': lat, 'lon': lon})
-    
-    df_rejilla = pd.DataFrame(rejilla)
-    print(f"✓ Rejilla generada: {len(df_rejilla):,} puntos")
-    
-    return df_rejilla
-
 def calcular_contaminacion_punto(lat, lon, evento, periodo, df_contaminacion):
     """
     Calcula el nivel de contaminación en un punto específico.
@@ -151,54 +133,6 @@ def calcular_contaminacion_punto(lat, lon, evento, periodo, df_contaminacion):
     contam_total = np.clip(contam_total, 10, 200)
     
     return contam_total
-    """
-    Calcula el nivel de contaminación en un punto específico.
-    
-    Factores:
-    1. Distancia al venue del evento
-    2. Distancia al AICM (tráfico aeroportuario)
-    3. Distancia a estaciones SIMAT
-    4. Período temporal (antes, durante, después)
-    """
-    # Distancia al venue
-    dist_venue = haversine(lat, lon, evento['venue_lat'], evento['venue_lon'])
-    
-    # Distancia al AICM
-    dist_aicm = haversine(lat, lon, AICM_LAT, AICM_LON)
-    
-    # Distancia mínima a estaciones SIMAT
-    dist_simat = min([
-        haversine(lat, lon, est['lat'], est['lon'])
-        for est in ESTACIONES_SIMAT.values()
-    ])
-    
-    # Contaminación base (promedio de estaciones SIMAT)
-    contam_base = 30  # µg/m³ promedio
-    
-    # Factor de evento según período
-    if periodo == 'antes':
-        factor_evento = 1.0
-    elif periodo == 'durante':
-        factor_evento = 2.5  # 150% incremento
-    else:  # después
-        factor_evento = 1.3  # 30% incremento residual
-    
-    # Impacto del venue (inversamente proporcional a la distancia)
-    impacto_venue = np.exp(-dist_venue / 3) * factor_evento
-    
-    # Impacto del AICM (tráfico aeroportuario constante)
-    impacto_aicm = np.exp(-dist_aicm / 5) * 1.2
-    
-    # Impacto de estaciones SIMAT (zonas ya contaminadas)
-    impacto_simat = np.exp(-dist_simat / 4) * 0.8
-    
-    # Contaminación total
-    contam_total = contam_base * (1 + impacto_venue + impacto_aicm + impacto_simat)
-    
-    # Limitar a valores razonables
-    contam_total = np.clip(contam_total, 10, 150)
-    
-    return contam_total
 
 def generar_mapa_geografico(evento, df_contaminacion, periodo='durante'):
     """Genera un mapa geográfico con contaminación distribuida espacialmente"""
@@ -211,38 +145,10 @@ def generar_mapa_geografico(evento, df_contaminacion, periodo='durante'):
         tiles='OpenStreetMap'
     )
     
-    # Generar rejilla de puntos
-    df_rejilla = generar_rejilla_puntos()
-    
-    # Calcular contaminación en cada punto
-    contaminacion = []
-    for idx, row in df_rejilla.iterrows():
-        contam = calcular_contaminacion_punto(
-            row['lat'], row['lon'], evento, periodo, df_contaminacion
-        )
-        contaminacion.append(contam)
-    
-    df_rejilla['contaminacion'] = contaminacion
-    
-    # Preparar datos para HeatMap
-    heat_data = []
-    for idx, row in df_rejilla.iterrows():
-        heat_data.append([row['lat'], row['lon'], row['contaminacion']])
-    
-    # Agregar capa de calor (más visible y contrastante)
-    HeatMap(
-        heat_data,
-        radius=25,  # Radio más grande
-        blur=20,    # Más difuminado
-        max_zoom=12,
-        gradient={
-            0.0: 'blue',
-            0.25: 'cyan',
-            0.5: 'yellow',
-            0.75: 'orange',
-            1.0: 'red'
-        }
-    ).add_to(mapa)
+    # Zonas con el valor del modelo
+    lats, lons = rejilla(*LIMITES)
+    valores = calcular_contaminacion_punto(lats, lons, evento, periodo, df_contaminacion)
+    agregar_contornos(mapa, lats, lons, valores, NIVELES)
     
     # Agregar marcador del AICM
     folium.Marker(
@@ -273,23 +179,8 @@ def generar_mapa_geografico(evento, df_contaminacion, periodo='durante'):
         'despues': 'Después del Evento'
     }
     
-    leyenda_html = f"""
-    <div style="position: fixed; 
-                bottom: 50px; left: 50px; width: 250px; height: 180px; 
-                background-color: white; border:2px solid grey; z-index:9999; 
-                font-size:14px; padding: 10px">
-        <b>{periodo_nombres[periodo]}</b><br>
-        <b>{evento['nombre']}</b><br>
-        {evento['asistentes']:,} asistentes<br><br>
-        <b>Niveles de Contaminación (PM2.5)</b><br>
-        <i class="fa fa-circle fa-1x" style="color:blue"></i> Bajo (<30 µg/m³)<br>
-        <i class="fa fa-circle fa-1x" style="color:cyan"></i> Moderado (30-50 µg/m³)<br>
-        <i class="fa fa-circle fa-1x" style="color:lime"></i> Alto (50-80 µg/m³)<br>
-        <i class="fa fa-circle fa-1x" style="color:yellow"></i> Muy Alto (80-120 µg/m³)<br>
-        <i class="fa fa-circle fa-1x" style="color:red"></i> Peligroso (>120 µg/m³)
-    </div>
-    """
-    mapa.get_root().html.add_child(folium.Element(leyenda_html))
+    mapa.get_root().html.add_child(
+        leyenda(periodo_nombres[periodo], evento['nombre'], NIVELES))
     
     return mapa
 
@@ -302,68 +193,32 @@ def guardar_mapa(mapa, evento, periodo):
     print(f"✓ Mapa guardado: {MAPAS_GEO_DIR / nombre_archivo}")
 
 def generar_comparativa_visual(evento, df_contaminacion):
-    """Genera una visualización comparativa de los 3 períodos"""
+    """Compara los 3 períodos con una sola escala de color"""
     print(f"\nGenerando comparativa visual para: {evento['nombre']}")
     
-    fig, axes = plt.subplots(1, 3, figsize=(18, 6))
+    fig, axes = plt.subplots(1, 3, figsize=(16, 6), sharey=True, layout='constrained')
+    lats, lons = rejilla(*LIMITES)
     
-    periodos = ['antes', 'durante', 'despues']
-    titulos = ['Antes del Evento', 'Durante el Evento', 'Después del Evento']
-    
-    for idx, (periodo, titulo) in enumerate(zip(periodos, titulos)):
-        ax = axes[idx]
-        
-        # Generar rejilla
-        df_rejilla = generar_rejilla_puntos()
-        
-        # Calcular contaminación
-        contaminacion = []
-        for row_idx, row in df_rejilla.iterrows():
-            contam = calcular_contaminacion_punto(
-                row['lat'], row['lon'], evento, periodo, df_contaminacion
-            )
-            contaminacion.append(contam)
-        
-        df_rejilla['contaminacion'] = contaminacion
-        
-        # Crear scatter plot
-        scatter = ax.scatter(
-            df_rejilla['lon'],
-            df_rejilla['lat'],
-            c=df_rejilla['contaminacion'],
-            cmap='YlOrRd',
-            s=20,
-            alpha=0.6,
-            edgecolors='none'
-        )
-        
-        # Marcar AICM
-        ax.scatter([AICM_LON], [AICM_LAT], c='red', s=200, marker='*', 
-                  edgecolors='black', linewidth=2, zorder=5, label='AICM')
-        
-        # Marcar venue
-        ax.scatter([evento['venue_lon']], [evento['venue_lat']], c='orange', 
-                  s=150, marker='s', edgecolors='black', linewidth=2, 
-                  zorder=5, label='Venue')
-        
+    for ax, periodo, titulo in zip(axes, ['antes', 'durante', 'despues'],
+                                   ['Antes', 'Durante', 'Después']):
+        valores = calcular_contaminacion_punto(lats, lons, evento, periodo, df_contaminacion)
+        zonas = ax.contourf(lons, lats, valores, levels=NIVELES + [150], colors=COLORES)
+        ax.plot(AICM_LON, AICM_LAT, '^', color='black', ms=9, label='AICM')
+        if evento['tipo'] != 'temporada':
+            ax.plot(evento['venue_lon'], evento['venue_lat'], 's', color='white',
+                    mec='black', ms=9, label='Recinto')
+        ax.set_title(titulo, fontsize=13)
         ax.set_xlabel('Longitud')
-        ax.set_ylabel('Latitud')
-        ax.set_title(titulo, fontsize=12, fontweight='bold')
-        ax.grid(True, alpha=0.3)
-        
-        if idx == 0:
-            ax.legend(loc='upper right')
-        
-        plt.colorbar(scatter, ax=ax, label='PM2.5 (µg/m³)')
+        ax.set_aspect(1 / np.cos(np.radians(AICM_LAT)))
+        ax.locator_params(axis='x', nbins=5)
     
-    plt.suptitle(f'{evento["nombre"]}\nEvolución Espacial de la Contaminación', 
-                 fontsize=14, fontweight='bold', y=1.02)
+    axes[0].set_ylabel('Latitud')
+    axes[0].legend(loc='upper left')
+    fig.colorbar(zonas, ax=axes, label='PM2.5 simulado (µg/m³)', shrink=0.8)
+    fig.suptitle(f"{evento['nombre']}: DATOS SIMULADOS, no son mediciones", fontsize=15)
     
-    plt.tight_layout()
-    
-    # Guardar
     nombre_archivo = f"comparativa_espacial_{evento['nombre'].replace(' ', '_')}.png"
-    plt.savefig(MAPAS_GEO_DIR / nombre_archivo, dpi=200, bbox_inches='tight')
+    plt.savefig(MAPAS_GEO_DIR / nombre_archivo, dpi=130)
     print(f"✓ Comparativa guardada: {MAPAS_GEO_DIR / nombre_archivo}")
     plt.close()
 

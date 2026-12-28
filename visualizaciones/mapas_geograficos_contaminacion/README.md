@@ -54,7 +54,7 @@ Si solo quieres ver una vista rápida, abre los archivos PNG en esta carpeta:
 ## 📊 ¿Qué muestran los mapas?
 
 Cada mapa muestra:
-- **Rejilla de contaminación:** Distribución espacial de PM2.5 en la CDMX
+- **Zonas de color:** valor de PM2.5 que asigna el modelo simulado, con los mismos intervalos en los tres períodos
 - **AICM:** Marcador rojo con icono de avión
 - **Venue del evento:** Marcador naranja con estrella
 - **Estaciones SIMAT:** Marcadores azules con información
@@ -64,4 +64,4 @@ Cada mapa muestra:
 - Los archivos HTML requieren conexión a internet para cargar los mapas base
 - Se recomienda usar Chrome o Firefox para mejor compatibilidad
 - Los mapas son completamente interactivos (zoom, pan, popups)
-- La escala de colores va de azul (bajo) a rojo (peligroso)
+- Los colores van de rosa claro a morado oscuro; sin color significa menos de 30 µg/m³ simulados

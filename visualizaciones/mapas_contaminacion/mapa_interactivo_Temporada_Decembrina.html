@@ -3,13 +3,12 @@
 <head>
     
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
@@ -17,10 +16,11 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_8ff9f4fe5e67d67fe98809b29e8dd981 {
+                #map_7dc0f4ff209cd2a1c1cf8904fcd2f115 {
                     position: relative;
-                    width: 100.0%;
-                    height: 100.0%;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
                     left: 0.0%;
                     top: 0.0%;
                 }
@@ -35,14 +35,218 @@
             }
             </style>
 
-            <style>#map {
-                position:absolute;
-                top:0;
-                bottom:0;
-                right:0;
-                left:0;
-                }
-            </style>
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
 
             <script>
                 L_NO_TOUCH = false;
@@ -50,10 +254,61 @@
             </script>
 
         
-    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
 </head>
 <body>
-
+    
+    <div style="position:fixed;bottom:30px;left:12px;z-index:9999;background:white;border:1px solid #888;border-radius:6px;padding:10px 12px;font:13px/1.5 sans-serif"><b>Temporada Decembrina</b><br>Elige el período abajo a la derecha<br><b>PM2.5 simulado (µg/m³)</b><div><span style="display:inline-block;width:16px;height:12px;margin-right:6px;background:#fcd5ce;opacity:.75;border:1px solid #fcd5ce"></span>10 a 20</div><div><span style="display:inline-block;width:16px;height:12px;margin-right:6px;background:#f7a8b8;opacity:.75;border:1px solid #f7a8b8"></span>20 a 30</div><div><span style="display:inline-block;width:16px;height:12px;margin-right:6px;background:#e5739d;opacity:.75;border:1px solid #e5739d"></span>30 a 40</div><div><span style="display:inline-block;width:16px;height:12px;margin-right:6px;background:#c2407f;opacity:.75;border:1px solid #c2407f"></span>40 a 50</div><div><span style="display:inline-block;width:16px;height:12px;margin-right:6px;background:#8f1f66;opacity:.75;border:1px solid #8f1f66"></span>Más de 50</div><div style="color:#555">Sin color: menos de 10</div></div>
+    
 <div id="aviso-simulacion" style="position:fixed; top:10px; left:60px; right:60px;
      max-width:640px; margin:0 auto; z-index:9999; background:#fff3cd; color:#5c4400;
      border:2px solid #d39e00; border-radius:6px; padding:8px 12px;
@@ -61,30 +316,15 @@
   <b>DATOS SIMULADOS.</b> Los valores de contaminación salen de un modelo inventado, no de mediciones de estaciones.
 </div>
 <style>.leaflet-tile-pane { filter: grayscale(1) brightness(1.05); }</style>
-
     
-    
-    <div style="position: fixed; bottom: 50px; left: 50px; width: 220px; 
-                background-color: white; border:2px solid grey; z-index:9999; 
-                font-size:13px; padding: 10px">
-        <b>Niveles de Contaminación (PM2.5)</b><br>
-        <i class="fa fa-circle" style="color:blue"></i> Muy Bajo (0-20)<br>
-        <i class="fa fa-circle" style="color:cyan"></i> Bajo (20-40)<br>
-        <i class="fa fa-circle" style="color:lime"></i> Moderado (40-60)<br>
-        <i class="fa fa-circle" style="color:yellow"></i> Alto (60-80)<br>
-        <i class="fa fa-circle" style="color:orange"></i> Muy Alto (80-100)<br>
-        <i class="fa fa-circle" style="color:red"></i> Peligroso (>100)
-    </div>
-    
-    
-            <div class="folium-map" id="map_8ff9f4fe5e67d67fe98809b29e8dd981" ></div>
+            <div class="folium-map" id="map_7dc0f4ff209cd2a1c1cf8904fcd2f115" ></div>
         
 </body>
 <script>
     
     
-            var map_8ff9f4fe5e67d67fe98809b29e8dd981 = L.map(
-                "map_8ff9f4fe5e67d67fe98809b29e8dd981",
+            var map_7dc0f4ff209cd2a1c1cf8904fcd2f115 = L.map(
+                "map_7dc0f4ff209cd2a1c1cf8904fcd2f115",
                 {
                     center: [19.43531, -99.08367],
                     crs: L.CRS.EPSG3857,
@@ -101,7 +341,7 @@
 
         
     
-            var tile_layer_5fad12495edf8c3a07502a52bad847c2 = L.tileLayer(
+            var tile_layer_3ebf4184c1b4606290dfc16c216dc325 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -109,7 +349,7 @@
   "maxNativeZoom": 19,
   "noWrap": false,
   "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
-  "subdomains": "abcd",
+  "subdomains": "abc",
   "detectRetina": false,
   "tms": false,
   "opacity": 1,
@@ -118,17 +358,17 @@
             );
         
     
-            tile_layer_5fad12495edf8c3a07502a52bad847c2.addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            tile_layer_3ebf4184c1b4606290dfc16c216dc325.addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var marker_18ccc98bf0c94077091ddda06edefae2 = L.marker(
+            var marker_2fca2cbceb3c1841d9f0d7fe6ddc82e4 = L.marker(
                 [19.43531, -99.08367],
                 {
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var icon_7d77bb29dc134594877b92a9ea2f9451 = L.AwesomeMarkers.icon(
+            var icon_ff17f4ca5abb793f975ed8174fca806b = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -139,34 +379,43 @@
             );
         
     
-        var popup_f45ba5ebac65af84816583c4f4730b18 = L.popup({
+        var popup_9ebc9c016dced08f80de433537f28ba5 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_1ae4970509027a9d62573e5c7e83c8be = $(`<div id="html_1ae4970509027a9d62573e5c7e83c8be" style="width: 100.0%; height: 100.0%;"><b>AICM</b></div>`)[0];
-                popup_f45ba5ebac65af84816583c4f4730b18.setContent(html_1ae4970509027a9d62573e5c7e83c8be);
+                var html_63fa1da603be1831bb80076fec6bdf4e = $(`<div id="html_63fa1da603be1831bb80076fec6bdf4e" style="width: 100.0%; height: 100.0%;"><b>AICM</b></div>`)[0];
+                popup_9ebc9c016dced08f80de433537f28ba5.setContent(html_63fa1da603be1831bb80076fec6bdf4e);
             
         
 
-        marker_18ccc98bf0c94077091ddda06edefae2.bindPopup(popup_f45ba5ebac65af84816583c4f4730b18)
+        marker_2fca2cbceb3c1841d9f0d7fe6ddc82e4.bindPopup(popup_9ebc9c016dced08f80de433537f28ba5)
         ;
 
         
     
     
-                marker_18ccc98bf0c94077091ddda06edefae2.setIcon(icon_7d77bb29dc134594877b92a9ea2f9451);
+                {
+                    const element = marker_2fca2cbceb3c1841d9f0d7fe6ddc82e4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2fca2cbceb3c1841d9f0d7fe6ddc82e4.setIcon(icon_ff17f4ca5abb793f975ed8174fca806b);
             
     
-            var marker_d32e52b2e1b906e7982e760132db5335 = L.marker(
+            var marker_94e8052f12b4cf593c550aa1a84dd31b = L.marker(
                 [19.4097, -99.0847],
                 {
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var icon_5770631c8118b3ed259e63c5c3a8ea19 = L.AwesomeMarkers.icon(
+            var icon_e64023c8a4db27db64bb48f86dfed43c = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -177,34 +426,43 @@
             );
         
     
-        var popup_1eb2e7fbdfea277fa0236c688a64e4ec = L.popup({
+        var popup_9bb2d6d0f9154e668c30932220dd3983 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_a3ed4cdc73bca30a78e0082f0e97d625 = $(`<div id="html_a3ed4cdc73bca30a78e0082f0e97d625" style="width: 100.0%; height: 100.0%;"><b>Peñones</b><br>2.85 km</div>`)[0];
-                popup_1eb2e7fbdfea277fa0236c688a64e4ec.setContent(html_a3ed4cdc73bca30a78e0082f0e97d625);
+                var html_2646eb2b84fba309d6fa1b7bb071a9af = $(`<div id="html_2646eb2b84fba309d6fa1b7bb071a9af" style="width: 100.0%; height: 100.0%;"><b>Peñones</b><br>2.85 km</div>`)[0];
+                popup_9bb2d6d0f9154e668c30932220dd3983.setContent(html_2646eb2b84fba309d6fa1b7bb071a9af);
             
         
 
-        marker_d32e52b2e1b906e7982e760132db5335.bindPopup(popup_1eb2e7fbdfea277fa0236c688a64e4ec)
+        marker_94e8052f12b4cf593c550aa1a84dd31b.bindPopup(popup_9bb2d6d0f9154e668c30932220dd3983)
         ;
 
         
     
     
-                marker_d32e52b2e1b906e7982e760132db5335.setIcon(icon_5770631c8118b3ed259e63c5c3a8ea19);
+                {
+                    const element = marker_94e8052f12b4cf593c550aa1a84dd31b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_94e8052f12b4cf593c550aa1a84dd31b.setIcon(icon_e64023c8a4db27db64bb48f86dfed43c);
             
     
-            var marker_460e97dd7dd876da2161351ff42e768d = L.marker(
+            var marker_25c55a8eb6b890b2ed8cc01b3a1c0d25 = L.marker(
                 [19.4241, -99.1192],
                 {
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var icon_e9d936e24e71495b460f6135856cc3bc = L.AwesomeMarkers.icon(
+            var icon_3997407d565328848ad57c9c8904c981 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -215,34 +473,43 @@
             );
         
     
-        var popup_fba45601e857c16a71fbf563a43dd1ff = L.popup({
+        var popup_715b424eaa69d8b7718afc03f6b9821b = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_2b586d7335ac581707bfa6c3bb41c3cf = $(`<div id="html_2b586d7335ac581707bfa6c3bb41c3cf" style="width: 100.0%; height: 100.0%;"><b>Merced</b><br>3.93 km</div>`)[0];
-                popup_fba45601e857c16a71fbf563a43dd1ff.setContent(html_2b586d7335ac581707bfa6c3bb41c3cf);
+                var html_743e1bb72f7fead395303a1d63f35c78 = $(`<div id="html_743e1bb72f7fead395303a1d63f35c78" style="width: 100.0%; height: 100.0%;"><b>Merced</b><br>3.93 km</div>`)[0];
+                popup_715b424eaa69d8b7718afc03f6b9821b.setContent(html_743e1bb72f7fead395303a1d63f35c78);
             
         
 
-        marker_460e97dd7dd876da2161351ff42e768d.bindPopup(popup_fba45601e857c16a71fbf563a43dd1ff)
+        marker_25c55a8eb6b890b2ed8cc01b3a1c0d25.bindPopup(popup_715b424eaa69d8b7718afc03f6b9821b)
         ;
 
         
     
     
-                marker_460e97dd7dd876da2161351ff42e768d.setIcon(icon_e9d936e24e71495b460f6135856cc3bc);
+                {
+                    const element = marker_25c55a8eb6b890b2ed8cc01b3a1c0d25.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_25c55a8eb6b890b2ed8cc01b3a1c0d25.setIcon(icon_3997407d565328848ad57c9c8904c981);
             
     
-            var marker_037739a7f4e7c202ab035fdfb4fa07d2 = L.marker(
+            var marker_527953764572a666746199800a86c032 = L.marker(
                 [19.3573, -99.0739],
                 {
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var icon_e4ba23a9c7b63715c5f9b0a7efa6ce5e = L.AwesomeMarkers.icon(
+            var icon_c6dceb7d838a1f36780c30b54f4bcac0 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -253,34 +520,43 @@
             );
         
     
-        var popup_dc124ca7019adbe366bf95aa5965eecb = L.popup({
+        var popup_fa4a7d0ff3c58ab52f06c904a1fea060 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_6e6c41e6761aef7c0edd9dae4c00a839 = $(`<div id="html_6e6c41e6761aef7c0edd9dae4c00a839" style="width: 100.0%; height: 100.0%;"><b>UAM-Iztapalapa</b><br>8.73 km</div>`)[0];
-                popup_dc124ca7019adbe366bf95aa5965eecb.setContent(html_6e6c41e6761aef7c0edd9dae4c00a839);
+                var html_a8f6a83c4d2beb53bca1c7dd06d5bd78 = $(`<div id="html_a8f6a83c4d2beb53bca1c7dd06d5bd78" style="width: 100.0%; height: 100.0%;"><b>UAM-Iztapalapa</b><br>8.73 km</div>`)[0];
+                popup_fa4a7d0ff3c58ab52f06c904a1fea060.setContent(html_a8f6a83c4d2beb53bca1c7dd06d5bd78);
             
         
 
-        marker_037739a7f4e7c202ab035fdfb4fa07d2.bindPopup(popup_dc124ca7019adbe366bf95aa5965eecb)
+        marker_527953764572a666746199800a86c032.bindPopup(popup_fa4a7d0ff3c58ab52f06c904a1fea060)
         ;
 
         
     
     
-                marker_037739a7f4e7c202ab035fdfb4fa07d2.setIcon(icon_e4ba23a9c7b63715c5f9b0a7efa6ce5e);
+                {
+                    const element = marker_527953764572a666746199800a86c032.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_527953764572a666746199800a86c032.setIcon(icon_c6dceb7d838a1f36780c30b54f4bcac0);
             
     
-            var marker_799300eb83e9baff756de2af9ee570e5 = L.marker(
+            var marker_c19d49ce82adaea091a0fa06c97c85c4 = L.marker(
                 [19.5244, -99.0817],
                 {
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var icon_9c1257ac651372886c78fe70d1d84c4b = L.AwesomeMarkers.icon(
+            var icon_46f01868701a0926ee463c9dfd8bad53 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -291,34 +567,43 @@
             );
         
     
-        var popup_d2c01674a9661cd05d4cd1abf1e87f86 = L.popup({
+        var popup_b8cca2b64fe811f4fb79746eaa271f94 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_df78c6faf809600fc782088977f1ce4d = $(`<div id="html_df78c6faf809600fc782088977f1ce4d" style="width: 100.0%; height: 100.0%;"><b>Xalostoc</b><br>9.91 km</div>`)[0];
-                popup_d2c01674a9661cd05d4cd1abf1e87f86.setContent(html_df78c6faf809600fc782088977f1ce4d);
+                var html_b051391b6c92d1262be73b20a926b806 = $(`<div id="html_b051391b6c92d1262be73b20a926b806" style="width: 100.0%; height: 100.0%;"><b>Xalostoc</b><br>9.91 km</div>`)[0];
+                popup_b8cca2b64fe811f4fb79746eaa271f94.setContent(html_b051391b6c92d1262be73b20a926b806);
             
         
 
-        marker_799300eb83e9baff756de2af9ee570e5.bindPopup(popup_d2c01674a9661cd05d4cd1abf1e87f86)
+        marker_c19d49ce82adaea091a0fa06c97c85c4.bindPopup(popup_b8cca2b64fe811f4fb79746eaa271f94)
         ;
 
         
     
     
-                marker_799300eb83e9baff756de2af9ee570e5.setIcon(icon_9c1257ac651372886c78fe70d1d84c4b);
+                {
+                    const element = marker_c19d49ce82adaea091a0fa06c97c85c4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c19d49ce82adaea091a0fa06c97c85c4.setIcon(icon_46f01868701a0926ee463c9dfd8bad53);
             
     
-            var marker_ad3ff93a2fa6859a7cd038739a2c4650 = L.marker(
+            var marker_bfa7b64cbb222072af0fba5697e851b6 = L.marker(
                 [19.43531, -99.08367],
                 {
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
         
     
-            var icon_9e531daef838c57a48f25d539ce18655 = L.AwesomeMarkers.icon(
+            var icon_c1f7fa139e944f55e61df7f8f49cf1d9 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -329,88 +614,221 @@
             );
         
     
-        var popup_9feab8bd49042f79e6a2bc7c3ecf1724 = L.popup({
+        var popup_c24e1b0d554cd2ed7cb2c01bb8baad97 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_356027ad4d6780414b7796fb3076276d = $(`<div id="html_356027ad4d6780414b7796fb3076276d" style="width: 100.0%; height: 100.0%;"><b>Temporada Decembrina</b><br>30,000 asistentes</div>`)[0];
-                popup_9feab8bd49042f79e6a2bc7c3ecf1724.setContent(html_356027ad4d6780414b7796fb3076276d);
+                var html_22d2cb621769980d98ecdc2c6a88e1e6 = $(`<div id="html_22d2cb621769980d98ecdc2c6a88e1e6" style="width: 100.0%; height: 100.0%;"><b>Temporada Decembrina</b><br>30,000 asistentes</div>`)[0];
+                popup_c24e1b0d554cd2ed7cb2c01bb8baad97.setContent(html_22d2cb621769980d98ecdc2c6a88e1e6);
             
         
 
-        marker_ad3ff93a2fa6859a7cd038739a2c4650.bindPopup(popup_9feab8bd49042f79e6a2bc7c3ecf1724)
+        marker_bfa7b64cbb222072af0fba5697e851b6.bindPopup(popup_c24e1b0d554cd2ed7cb2c01bb8baad97)
         ;
 
         
     
     
-                marker_ad3ff93a2fa6859a7cd038739a2c4650.setIcon(icon_9e531daef838c57a48f25d539ce18655);
+                {
+                    const element = marker_bfa7b64cbb222072af0fba5697e851b6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bfa7b64cbb222072af0fba5697e851b6.setIcon(icon_c1f7fa139e944f55e61df7f8f49cf1d9);
             
     
-            var heat_map_b26902f1322e82bb6057e4feb4106f74 = L.heatLayer(
-                [[19.401636530612247, -99.09285367346939, 0.05120596001571747], [19.401636530612247, -99.0867312244898, 0.05240333053252966], [19.401636530612247, -99.0806087755102, 0.05240333053252966], [19.401636530612247, -99.0744863265306, 0.05120596001571747], [19.40775897959184, -99.10509857142857, 0.051205960015719185], [19.40775897959184, -99.09897612244897, 0.05490772191050907], [19.40775897959184, -99.09285367346939, 0.057567325382394646], [19.40775897959184, -99.0867312244898, 0.058958915861072644], [19.40775897959184, -99.0806087755102, 0.058958915861072644], [19.40775897959184, -99.0744863265306, 0.057567325382394646], [19.40775897959184, -99.06836387755102, 0.05490772191050907], [19.40775897959184, -99.06224142857143, 0.051205960015719185], [19.41388142857143, -99.11122102040817, 0.05120596001571302], [19.41388142857143, -99.10509857142857, 0.056217419397435], [19.41388142857143, -99.09897612244897, 0.06039372606616451], [19.41388142857143, -99.09285367346939, 0.06339945767073155], [19.41388142857143, -99.0867312244898, 0.06497376843823943], [19.41388142857143, -99.0806087755102, 0.06497376843823943], [19.41388142857143, -99.0744863265306, 0.06339945767073155], [19.41388142857143, -99.06836387755102, 0.06039372606616451], [19.41388142857143, -99.06224142857143, 0.056217419397435], [19.41388142857143, -99.05611897959183, 0.05120596001571302], [19.42000387755102, -99.11122102040817, 0.054907721910500466], [19.42000387755102, -99.10509857142857, 0.06039372606616239], [19.42000387755102, -99.09897612244897, 0.06497376843824268], [19.42000387755102, -99.09285367346939, 0.06827427232481394], [19.42000387755102, -99.0867312244898, 0.07000428223710112], [19.42000387755102, -99.0806087755102, 0.07000428223710112], [19.42000387755102, -99.0744863265306, 0.06827427232481394], [19.42000387755102, -99.06836387755102, 0.06497376843824268], [19.42000387755102, -99.06224142857143, 0.06039372606616239], [19.42000387755102, -99.05611897959183, 0.054907721910500466], [19.426126326530614, -99.11734346938775, 0.05120596001572329], [19.426126326530614, -99.11122102040817, 0.05756732538238987], [19.426126326530614, -99.10509857142857, 0.06339945767073425], [19.426126326530614, -99.09897612244897, 0.06827427232481936], [19.426126326530614, -99.09285367346939, 0.07179013795840729], [19.426126326530614, -99.0867312244898, 0.07363394671069064], [19.426126326530614, -99.0806087755102, 0.07363394671069064], [19.426126326530614, -99.0744863265306, 0.07179013795840729], [19.426126326530614, -99.06836387755102, 0.06827427232481936], [19.426126326530614, -99.06224142857143, 0.06339945767073425], [19.426126326530614, -99.05611897959183, 0.05756732538238987], [19.426126326530614, -99.04999653061225, 0.05120596001572329], [19.432248775510207, -99.11734346938775, 0.05240333053253388], [19.432248775510207, -99.11122102040817, 0.05895891586106568], [19.432248775510207, -99.10509857142857, 0.06497376843823989], [19.432248775510207, -99.09897612244897, 0.07000428223710417], [19.432248775510207, -99.09285367346939, 0.07363394671068792], [19.432248775510207, -99.0867312244898, 0.07553790128744678], [19.432248775510207, -99.0806087755102, 0.07553790128744678], [19.432248775510207, -99.0744863265306, 0.07363394671068792], [19.432248775510207, -99.06836387755102, 0.07000428223710417], [19.432248775510207, -99.06224142857143, 0.06497376843823989], [19.432248775510207, -99.05611897959183, 0.05895891586106568], [19.432248775510207, -99.04999653061225, 0.05240333053253388], [19.438371224489796, -99.11734346938775, 0.05240333053253388], [19.438371224489796, -99.11122102040817, 0.05895891586106568], [19.438371224489796, -99.10509857142857, 0.06497376843823989], [19.438371224489796, -99.09897612244897, 0.07000428223710417], [19.438371224489796, -99.09285367346939, 0.07363394671068792], [19.438371224489796, -99.0867312244898, 0.07553790128744678], [19.438371224489796, -99.0806087755102, 0.07553790128744678], [19.438371224489796, -99.0744863265306, 0.07363394671068792], [19.438371224489796, -99.06836387755102, 0.07000428223710417], [19.438371224489796, -99.06224142857143, 0.06497376843823989], [19.438371224489796, -99.05611897959183, 0.05895891586106568], [19.438371224489796, -99.04999653061225, 0.05240333053253388], [19.44449367346939, -99.11734346938775, 0.05120596001572329], [19.44449367346939, -99.11122102040817, 0.05756732538238987], [19.44449367346939, -99.10509857142857, 0.06339945767073425], [19.44449367346939, -99.09897612244897, 0.06827427232481936], [19.44449367346939, -99.09285367346939, 0.07179013795840729], [19.44449367346939, -99.0867312244898, 0.07363394671069064], [19.44449367346939, -99.0806087755102, 0.07363394671069064], [19.44449367346939, -99.0744863265306, 0.07179013795840729], [19.44449367346939, -99.06836387755102, 0.06827427232481936], [19.44449367346939, -99.06224142857143, 0.06339945767073425], [19.44449367346939, -99.05611897959183, 0.05756732538238987], [19.44449367346939, -99.04999653061225, 0.05120596001572329], [19.45061612244898, -99.11122102040817, 0.054907721910500466], [19.45061612244898, -99.10509857142857, 0.06039372606616239], [19.45061612244898, -99.09897612244897, 0.06497376843824268], [19.45061612244898, -99.09285367346939, 0.06827427232481394], [19.45061612244898, -99.0867312244898, 0.07000428223710112], [19.45061612244898, -99.0806087755102, 0.07000428223710112], [19.45061612244898, -99.0744863265306, 0.06827427232481394], [19.45061612244898, -99.06836387755102, 0.06497376843824268], [19.45061612244898, -99.06224142857143, 0.06039372606616239], [19.45061612244898, -99.05611897959183, 0.054907721910500466], [19.456738571428573, -99.11122102040817, 0.05120596001571302], [19.456738571428573, -99.10509857142857, 0.056217419397435], [19.456738571428573, -99.09897612244897, 0.06039372606616451], [19.456738571428573, -99.09285367346939, 0.06339945767073155], [19.456738571428573, -99.0867312244898, 0.06497376843823943], [19.456738571428573, -99.0806087755102, 0.06497376843823943], [19.456738571428573, -99.0744863265306, 0.06339945767073155], [19.456738571428573, -99.06836387755102, 0.06039372606616451], [19.456738571428573, -99.06224142857143, 0.056217419397435], [19.456738571428573, -99.05611897959183, 0.05120596001571302], [19.462861020408162, -99.10509857142857, 0.051205960015719185], [19.462861020408162, -99.09897612244897, 0.05490772191050907], [19.462861020408162, -99.09285367346939, 0.057567325382394646], [19.462861020408162, -99.0867312244898, 0.058958915861072644], [19.462861020408162, -99.0806087755102, 0.058958915861072644], [19.462861020408162, -99.0744863265306, 0.057567325382394646], [19.462861020408162, -99.06836387755102, 0.05490772191050907], [19.462861020408162, -99.06224142857143, 0.051205960015719185], [19.468983469387755, -99.09285367346939, 0.05120596001571747], [19.468983469387755, -99.0867312244898, 0.05240333053252966], [19.468983469387755, -99.0806087755102, 0.05240333053252966], [19.468983469387755, -99.0744863265306, 0.05120596001571747]],
+            var feature_group_d489889fd62160e37b3598b2c0ef457b = L.featureGroup(
                 {
-  "minOpacity": 0.5,
-  "maxZoom": 13,
-  "radius": 15,
-  "blur": 10,
-  "gradient": {
-  0.0: "blue",
-  0.2: "cyan",
-  0.4: "lime",
-  0.6: "yellow",
-  0.8: "orange",
-  1.0: "red",
-},
 }
             );
         
     
-            heat_map_b26902f1322e82bb6057e4feb4106f74.addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+        function geo_json_fbfa58eed47a6d0f8ba6a3538a99b211_styler(feature) {
+            switch(feature.properties.zona) {
+                case "10 a 20 \u00b5g/m\u00b3": 
+                    return {"color": "#fcd5ce", "fillColor": "#fcd5ce", "fillOpacity": 0.5, "weight": 1.5};
+                default:
+                    return {"color": "#f7a8b8", "fillColor": "#f7a8b8", "fillOpacity": 0.5, "weight": 1.5};
+            }
+        }
+
+        function geo_json_fbfa58eed47a6d0f8ba6a3538a99b211_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_fbfa58eed47a6d0f8ba6a3538a99b211 = L.geoJson(null, {
+                onEachFeature: geo_json_fbfa58eed47a6d0f8ba6a3538a99b211_onEachFeature,
+            
+                style: geo_json_fbfa58eed47a6d0f8ba6a3538a99b211_styler,
+            ...{
+}
+        });
+
+        function geo_json_fbfa58eed47a6d0f8ba6a3538a99b211_add (data) {
+            geo_json_fbfa58eed47a6d0f8ba6a3538a99b211
+                .addData(data);
+        }
+            geo_json_fbfa58eed47a6d0f8ba6a3538a99b211_add({"features": [{"geometry": {"coordinates": [[[[-99.09081, 19.37619], [-99.08996, 19.37608], [-99.08744, 19.37586], [-99.08493, 19.37575], [-99.08241, 19.37575], [-99.0799, 19.37586], [-99.07738, 19.37608], [-99.07653, 19.37619], [-99.07486, 19.3764], [-99.07235, 19.37682], [-99.06983, 19.37736], [-99.06732, 19.37803], [-99.06515, 19.37871], [-99.0648, 19.37881], [-99.06229, 19.37971], [-99.05977, 19.38075], [-99.05875, 19.38122], [-99.05725, 19.38192], [-99.05474, 19.38324], [-99.05389, 19.38374], [-99.05222, 19.38472], [-99.0499, 19.38625], [-99.04971, 19.38638], [-99.04719, 19.38822], [-99.0465, 19.38877], [-99.04468, 19.39028], [-99.04355, 19.39128], [-99.04216, 19.39259], [-99.04095, 19.3938], [-99.03964, 19.39519], [-99.03864, 19.39632], [-99.03713, 19.39814], [-99.03658, 19.39883], [-99.03474, 19.40135], [-99.03461, 19.40154], [-99.03308, 19.40386], [-99.0321, 19.40553], [-99.0316, 19.40638], [-99.03028, 19.40889], [-99.02958, 19.41039], [-99.02911, 19.41141], [-99.02807, 19.41393], [-99.02717, 19.41644], [-99.02707, 19.41679], [-99.02639, 19.41896], [-99.02572, 19.42147], [-99.02518, 19.42399], [-99.02476, 19.4265], [-99.02455, 19.42817], [-99.02444, 19.42902], [-99.02422, 19.43154], [-99.02411, 19.43405], [-99.02411, 19.43657], [-99.02422, 19.43908], [-99.02444, 19.4416], [-99.02455, 19.44245], [-99.02476, 19.44412], [-99.02518, 19.44663], [-99.02572, 19.44915], [-99.02639, 19.45166], [-99.02707, 19.45383], [-99.02717, 19.45418], [-99.02807, 19.45669], [-99.02911, 19.45921], [-99.02958, 19.46023], [-99.03028, 19.46173], [-99.0316, 19.46424], [-99.0321, 19.46509], [-99.03308, 19.46676], [-99.03461, 19.46908], [-99.03474, 19.46927], [-99.03658, 19.47179], [-99.03713, 19.47248], [-99.03864, 19.4743], [-99.03964, 19.47543], [-99.04095, 19.47682], [-99.04216, 19.47803], [-99.04355, 19.47934], [-99.04468, 19.48034], [-99.0465, 19.48185], [-99.04719, 19.4824], [-99.04971, 19.48424], [-99.0499, 19.48437], [-99.05222, 19.4859], [-99.05389, 19.48688], [-99.05474, 19.48738], [-99.05725, 19.4887], [-99.05875, 19.4894], [-99.05977, 19.48987], [-99.06229, 19.49091], [-99.0648, 19.49181], [-99.06515, 19.49191], [-99.06732, 19.49259], [-99.06983, 19.49326], [-99.07235, 19.4938], [-99.07486, 19.49422], [-99.07653, 19.49443], [-99.07738, 19.49454], [-99.0799, 19.49476], [-99.08241, 19.49487], [-99.08493, 19.49487], [-99.08744, 19.49476], [-99.08996, 19.49454], [-99.09081, 19.49443], [-99.09248, 19.49422], [-99.09499, 19.4938], [-99.09751, 19.49326], [-99.10002, 19.49259], [-99.10219, 19.49191], [-99.10254, 19.49181], [-99.10505, 19.49091], [-99.10757, 19.48987], [-99.10859, 19.4894], [-99.11009, 19.4887], [-99.1126, 19.48738], [-99.11345, 19.48688], [-99.11512, 19.4859], [-99.11744, 19.48437], [-99.11763, 19.48424], [-99.12015, 19.4824], [-99.12084, 19.48185], [-99.12266, 19.48034], [-99.12379, 19.47934], [-99.12518, 19.47803], [-99.12639, 19.47682], [-99.1277, 19.47543], [-99.1287, 19.4743], [-99.13021, 19.47248], [-99.13076, 19.47179], [-99.1326, 19.46927], [-99.13273, 19.46908], [-99.13426, 19.46676], [-99.13524, 19.46509], [-99.13574, 19.46424], [-99.13706, 19.46173], [-99.13776, 19.46023], [-99.13823, 19.45921], [-99.13927, 19.45669], [-99.14017, 19.45418], [-99.14027, 19.45383], [-99.14095, 19.45166], [-99.14162, 19.44915], [-99.14216, 19.44663], [-99.14258, 19.44412], [-99.14279, 19.44245], [-99.1429, 19.4416], [-99.14312, 19.43908], [-99.14323, 19.43657], [-99.14323, 19.43405], [-99.14312, 19.43154], [-99.1429, 19.42902], [-99.14279, 19.42817], [-99.14258, 19.4265], [-99.14216, 19.42399], [-99.14162, 19.42147], [-99.14095, 19.41896], [-99.14027, 19.41679], [-99.14017, 19.41644], [-99.13927, 19.41393], [-99.13823, 19.41141], [-99.13776, 19.41039], [-99.13706, 19.40889], [-99.13574, 19.40638], [-99.13524, 19.40553], [-99.13426, 19.40386], [-99.13273, 19.40154], [-99.1326, 19.40135], [-99.13076, 19.39883], [-99.13021, 19.39814], [-99.1287, 19.39632], [-99.1277, 19.39519], [-99.12639, 19.3938], [-99.12518, 19.39259], [-99.12379, 19.39128], [-99.12266, 19.39028], [-99.12084, 19.38877], [-99.12015, 19.38822], [-99.11763, 19.38638], [-99.11744, 19.38625], [-99.11512, 19.38472], [-99.11345, 19.38374], [-99.1126, 19.38324], [-99.11009, 19.38192], [-99.10859, 19.38122], [-99.10757, 19.38075], [-99.10505, 19.37971], [-99.10254, 19.37881], [-99.10219, 19.37871], [-99.10002, 19.37803], [-99.09751, 19.37736], [-99.09499, 19.37682], [-99.09248, 19.3764], [-99.09081, 19.37619]], [[-99.09248, 19.40356], [-99.09343, 19.40386], [-99.09499, 19.40437], [-99.09751, 19.40542], [-99.09941, 19.40638], [-99.10002, 19.40671], [-99.10254, 19.40831], [-99.10334, 19.40889], [-99.10505, 19.41026], [-99.10633, 19.41141], [-99.10757, 19.41265], [-99.10872, 19.41393], [-99.11009, 19.41564], [-99.11067, 19.41644], [-99.11227, 19.41896], [-99.1126, 19.41957], [-99.11356, 19.42147], [-99.11461, 19.42399], [-99.11512, 19.42555], [-99.11542, 19.4265], [-99.11601, 19.42902], [-99.1164, 19.43154], [-99.11659, 19.43405], [-99.11659, 19.43657], [-99.1164, 19.43908], [-99.11601, 19.4416], [-99.11542, 19.44412], [-99.11512, 19.44507], [-99.11461, 19.44663], [-99.11356, 19.44915], [-99.1126, 19.45105], [-99.11227, 19.45166], [-99.11067, 19.45418], [-99.11009, 19.45498], [-99.10872, 19.45669], [-99.10757, 19.45797], [-99.10633, 19.45921], [-99.10505, 19.46036], [-99.10334, 19.46173], [-99.10254, 19.46231], [-99.10002, 19.46391], [-99.09941, 19.46424], [-99.09751, 19.4652], [-99.09499, 19.46625], [-99.09343, 19.46676], [-99.09248, 19.46706], [-99.08996, 19.46765], [-99.08744, 19.46804], [-99.08493, 19.46823], [-99.08241, 19.46823], [-99.0799, 19.46804], [-99.07738, 19.46765], [-99.07486, 19.46706], [-99.07391, 19.46676], [-99.07235, 19.46625], [-99.06983, 19.4652], [-99.06793, 19.46424], [-99.06732, 19.46391], [-99.0648, 19.46231], [-99.064, 19.46173], [-99.06229, 19.46036], [-99.06101, 19.45921], [-99.05977, 19.45797], [-99.05862, 19.45669], [-99.05725, 19.45498], [-99.05667, 19.45418], [-99.05507, 19.45166], [-99.05474, 19.45105], [-99.05378, 19.44915], [-99.05273, 19.44663], [-99.05222, 19.44507], [-99.05192, 19.44412], [-99.05133, 19.4416], [-99.05094, 19.43908], [-99.05075, 19.43657], [-99.05075, 19.43405], [-99.05094, 19.43154], [-99.05133, 19.42902], [-99.05192, 19.4265], [-99.05222, 19.42555], [-99.05273, 19.42399], [-99.05378, 19.42147], [-99.05474, 19.41957], [-99.05507, 19.41896], [-99.05667, 19.41644], [-99.05725, 19.41564], [-99.05862, 19.41393], [-99.05977, 19.41265], [-99.06101, 19.41141], [-99.06229, 19.41026], [-99.064, 19.40889], [-99.0648, 19.40831], [-99.06732, 19.40671], [-99.06793, 19.40638], [-99.06983, 19.40542], [-99.07235, 19.40437], [-99.07391, 19.40386], [-99.07486, 19.40356], [-99.07738, 19.40297], [-99.0799, 19.40258], [-99.08241, 19.40239], [-99.08493, 19.40239], [-99.08744, 19.40258], [-99.08996, 19.40297], [-99.09248, 19.40356]]]], "type": "MultiPolygon"}, "properties": {"color": "#fcd5ce", "zona": "10 a 20 \u00b5g/m\u00b3"}, "type": "Feature"}, {"geometry": {"coordinates": [[[[-99.09343, 19.40386], [-99.09248, 19.40356], [-99.08996, 19.40297], [-99.08744, 19.40258], [-99.08493, 19.40239], [-99.08241, 19.40239], [-99.0799, 19.40258], [-99.07738, 19.40297], [-99.07486, 19.40356], [-99.07391, 19.40386], [-99.07235, 19.40437], [-99.06983, 19.40542], [-99.06793, 19.40638], [-99.06732, 19.40671], [-99.0648, 19.40831], [-99.064, 19.40889], [-99.06229, 19.41026], [-99.06101, 19.41141], [-99.05977, 19.41265], [-99.05862, 19.41393], [-99.05725, 19.41564], [-99.05667, 19.41644], [-99.05507, 19.41896], [-99.05474, 19.41957], [-99.05378, 19.42147], [-99.05273, 19.42399], [-99.05222, 19.42555], [-99.05192, 19.4265], [-99.05133, 19.42902], [-99.05094, 19.43154], [-99.05075, 19.43405], [-99.05075, 19.43657], [-99.05094, 19.43908], [-99.05133, 19.4416], [-99.05192, 19.44412], [-99.05222, 19.44507], [-99.05273, 19.44663], [-99.05378, 19.44915], [-99.05474, 19.45105], [-99.05507, 19.45166], [-99.05667, 19.45418], [-99.05725, 19.45498], [-99.05862, 19.45669], [-99.05977, 19.45797], [-99.06101, 19.45921], [-99.06229, 19.46036], [-99.064, 19.46173], [-99.0648, 19.46231], [-99.06732, 19.46391], [-99.06793, 19.46424], [-99.06983, 19.4652], [-99.07235, 19.46625], [-99.07391, 19.46676], [-99.07486, 19.46706], [-99.07738, 19.46765], [-99.0799, 19.46804], [-99.08241, 19.46823], [-99.08493, 19.46823], [-99.08744, 19.46804], [-99.08996, 19.46765], [-99.09248, 19.46706], [-99.09343, 19.46676], [-99.09499, 19.46625], [-99.09751, 19.4652], [-99.09941, 19.46424], [-99.10002, 19.46391], [-99.10254, 19.46231], [-99.10334, 19.46173], [-99.10505, 19.46036], [-99.10633, 19.45921], [-99.10757, 19.45797], [-99.10872, 19.45669], [-99.11009, 19.45498], [-99.11067, 19.45418], [-99.11227, 19.45166], [-99.1126, 19.45105], [-99.11356, 19.44915], [-99.11461, 19.44663], [-99.11512, 19.44507], [-99.11542, 19.44412], [-99.11601, 19.4416], [-99.1164, 19.43908], [-99.11659, 19.43657], [-99.11659, 19.43405], [-99.1164, 19.43154], [-99.11601, 19.42902], [-99.11542, 19.4265], [-99.11512, 19.42555], [-99.11461, 19.42399], [-99.11356, 19.42147], [-99.1126, 19.41957], [-99.11227, 19.41896], [-99.11067, 19.41644], [-99.11009, 19.41564], [-99.10872, 19.41393], [-99.10757, 19.41265], [-99.10633, 19.41141], [-99.10505, 19.41026], [-99.10334, 19.40889], [-99.10254, 19.40831], [-99.10002, 19.40671], [-99.09941, 19.40638], [-99.09751, 19.40542], [-99.09499, 19.40437], [-99.09343, 19.40386]]]], "type": "MultiPolygon"}, "properties": {"color": "#f7a8b8", "zona": "20 a 30 \u00b5g/m\u00b3"}, "type": "Feature"}], "type": "FeatureCollection"});
+
         
     
-            var heat_map_feb545479a4774923bcc29ee1cea762e = L.heatLayer(
-                [[19.364901836734695, -99.09897612244897, 0.051050803442641984], [19.364901836734695, -99.09285367346939, 0.0528791926695609], [19.364901836734695, -99.0867312244898, 0.05382292188982504], [19.364901836734695, -99.0806087755102, 0.05382292188982504], [19.364901836734695, -99.0744863265306, 0.0528791926695609], [19.364901836734695, -99.06836387755102, 0.051050803442641984], [19.371024285714288, -99.11734346938775, 0.05016509464520506], [19.371024285714288, -99.11122102040817, 0.054787070102121915], [19.371024285714288, -99.10509857142857, 0.05885956482945091], [19.371024285714288, -99.09897612244897, 0.062158355238427755], [19.371024285714288, -99.09285367346939, 0.06448429239214157], [19.371024285714288, -99.0867312244898, 0.06568754177102061], [19.371024285714288, -99.0806087755102, 0.06568754177102061], [19.371024285714288, -99.0744863265306, 0.06448429239214157], [19.371024285714288, -99.06836387755102, 0.062158355238427755], [19.371024285714288, -99.06224142857143, 0.05885956482945091], [19.371024285714288, -99.05611897959183, 0.054787070102121915], [19.371024285714288, -99.04999653061225, 0.05016509464520506], [19.37714673469388, -99.12346591836734, 0.053822921889827804], [19.37714673469388, -99.11734346938775, 0.05993477319319296], [19.37714673469388, -99.11122102040817, 0.0656875417710174], [19.37714673469388, -99.10509857142857, 0.07078825980210673], [19.37714673469388, -99.09897612244897, 0.07494107744587847], [19.37714673469388, -99.09285367346939, 0.07788022326902512], [19.37714673469388, -99.0867312244898, 0.0794042035898717], [19.37714673469388, -99.0806087755102, 0.0794042035898717], [19.37714673469388, -99.0744863265306, 0.07788022326902512], [19.37714673469388, -99.06836387755102, 0.07494107744587847], [19.37714673469388, -99.06224142857143, 0.07078825980210673], [19.37714673469388, -99.05611897959183, 0.0656875417710174], [19.37714673469388, -99.04999653061225, 0.05993477319319296], [19.37714673469388, -99.04387408163265, 0.053822921889827804], [19.38326918367347, -99.12958836734694, 0.05577220784735463], [19.38326918367347, -99.12346591836734, 0.06330815657715735], [19.38326918367347, -99.11734346938775, 0.07078825980210753], [19.38326918367347, -99.11122102040817, 0.07788022326901552], [19.38326918367347, -99.10509857142857, 0.08420778518712607], [19.38326918367347, -99.09897612244897, 0.08938546835581929], [19.38326918367347, -99.09285367346939, 0.09306347615395695], [19.38326918367347, -99.0867312244898, 0.09497484047546008], [19.38326918367347, -99.0806087755102, 0.09497484047546008], [19.38326918367347, -99.0744863265306, 0.09306347615395695], [19.38326918367347, -99.06836387755102, 0.08938546835581929], [19.38326918367347, -99.06224142857143, 0.08420778518712607], [19.38326918367347, -99.05611897959183, 0.07788022326901552], [19.38326918367347, -99.04999653061225, 0.07078825980210753], [19.38326918367347, -99.04387408163265, 0.06330815657715735], [19.38326918367347, -99.03775163265306, 0.05577220784735463], [19.389391632653062, -99.13571081632654, 0.055772207847349126], [19.389391632653062, -99.12958836734694, 0.06448429239213532], [19.389391632653062, -99.12346591836734, 0.07352372187734299], [19.389391632653062, -99.11734346938775, 0.08256676263564722], [19.389391632653062, -99.11122102040817, 0.0912008702107073], [19.389391632653062, -99.10509857142857, 0.09895036010480475], [19.389391632653062, -99.09897612244897, 0.10532172395711027], [19.389391632653062, -99.09285367346939, 0.10986325999708466], [19.389391632653062, -99.0867312244898, 0.11222829030520377], [19.389391632653062, -99.0806087755102, 0.11222829030520377], [19.389391632653062, -99.0744863265306, 0.10986325999708466], [19.389391632653062, -99.06836387755102, 0.10532172395711027], [19.389391632653062, -99.06224142857143, 0.09895036010480475], [19.389391632653062, -99.05611897959183, 0.0912008702107073], [19.389391632653062, -99.04999653061225, 0.08256676263564722], [19.389391632653062, -99.04387408163265, 0.07352372187734299], [19.389391632653062, -99.03775163265306, 0.06448429239213532], [19.389391632653062, -99.03162918367346, 0.055772207847349126], [19.395514081632655, -99.14183326530612, 0.053822921889827804], [19.395514081632655, -99.13571081632654, 0.06330815657714589], [19.395514081632655, -99.12958836734694, 0.0735237218773369], [19.395514081632655, -99.12346591836734, 0.08420778518713086], [19.395514081632655, -99.11734346938775, 0.09497484047547242], [19.395514081632655, -99.11122102040817, 0.10532172395710067], [19.395514081632655, -99.10509857142857, 0.1146590464450373], [19.395514081632655, -99.09897612244897, 0.12236880294969994], [19.395514081632655, -99.09285367346939, 0.1278812945854589], [19.395514081632655, -99.0867312244898, 0.13075727737122572], [19.395514081632655, -99.0806087755102, 0.13075727737122572], [19.395514081632655, -99.0744863265306, 0.1278812945854589], [19.395514081632655, -99.06836387755102, 0.12236880294969994], [19.395514081632655, -99.06224142857143, 0.1146590464450373], [19.395514081632655, -99.05611897959183, 0.10532172395710067], [19.395514081632655, -99.04999653061225, 0.09497484047547242], [19.395514081632655, -99.04387408163265, 0.08420778518713086], [19.395514081632655, -99.03775163265306, 0.0735237218773369], [19.395514081632655, -99.03162918367346, 0.06330815657714589], [19.395514081632655, -99.02550673469388, 0.053822921889827804], [19.401636530612247, -99.14795571428571, 0.05016509464519691], [19.401636530612247, -99.14183326530612, 0.05993477319318948], [19.401636530612247, -99.13571081632654, 0.07078825980209007], [19.401636530612247, -99.12958836734694, 0.08256676263563502], [19.401636530612247, -99.12346591836734, 0.09497484047546621], [19.401636530612247, -99.11734346938775, 0.10756177187227145], [19.401636530612247, -99.11122102040817, 0.11972689947017459], [19.401636530612247, -99.10509857142857, 0.13075727737122655], [19.401636530612247, -99.09897612244897, 0.13989881805040072], [19.401636530612247, -99.09285367346939, 0.14645237547024031], [19.401636530612247, -99.0867312244898, 0.14987693301102947], [19.401636530612247, -99.0806087755102, 0.14987693301102947], [19.401636530612247, -99.0744863265306, 0.14645237547024031], [19.401636530612247, -99.06836387755102, 0.13989881805040072], [19.401636530612247, -99.06224142857143, 0.13075727737122655], [19.401636530612247, -99.05611897959183, 0.11972689947017459], [19.401636530612247, -99.04999653061225, 0.10756177187227145], [19.401636530612247, -99.04387408163265, 0.09497484047546621], [19.401636530612247, -99.03775163265306, 0.08256676263563502], [19.401636530612247, -99.03162918367346, 0.07078825980209007], [19.401636530612247, -99.02550673469388, 0.05993477319318948], [19.401636530612247, -99.01938428571428, 0.05016509464519691], [19.40775897959184, -99.14795571428571, 0.05478707010212104], [19.40775897959184, -99.14183326530612, 0.06568754177102376], [19.40775897959184, -99.13571081632654, 0.07788022326900854], [19.40775897959184, -99.12958836734694, 0.0912008702107089], [19.40775897959184, -99.12346591836734, 0.10532172395711221], [19.40775897959184, -99.11734346938775, 0.11972689947019648], [19.40775897959184, -99.11122102040817, 0.13371685894403396], [19.40775897959184, -99.10509857142857, 0.14645237547024523], [19.40775897959184, -99.09897612244897, 0.15703965520781468], [19.40775897959184, -99.09285367346939, 0.16464629408631598], [19.40775897959184, -99.0867312244898, 0.1686263333477927], [19.40775897959184, -99.0806087755102, 0.1686263333477927], [19.40775897959184, -99.0744863265306, 0.16464629408631598], [19.40775897959184, -99.06836387755102, 0.15703965520781468], [19.40775897959184, -99.06224142857143, 0.14645237547024523], [19.40775897959184, -99.05611897959183, 0.13371685894403396], [19.40775897959184, -99.04999653061225, 0.11972689947019648], [19.40775897959184, -99.04387408163265, 0.10532172395711221], [19.40775897959184, -99.03775163265306, 0.0912008702107089], [19.40775897959184, -99.03162918367346, 0.07788022326900854], [19.40775897959184, -99.02550673469388, 0.06568754177102376], [19.40775897959184, -99.01938428571428, 0.05478707010212104], [19.41388142857143, -99.14795571428571, 0.058859564829444426], [19.41388142857143, -99.14183326530612, 0.07078825980210673], [19.41388142857143, -99.13571081632654, 0.08420778518710964], [19.41388142857143, -99.12958836734694, 0.09895036010479585], [19.41388142857143, -99.12346591836734, 0.1146590464450373], [19.41388142857143, -99.11734346938775, 0.13075727737123588], [19.41388142857143, -99.11122102040817, 0.1464523754702276], [19.41388142857143, -99.10509857142857, 0.1607854751875364], [19.41388142857143, -99.09897612244897, 0.17272998383730892], [19.41388142857143, -99.09285367346939, 0.1813265716833273], [19.41388142857143, -99.0867312244898, 0.18582920285280707], [19.41388142857143, -99.0806087755102, 0.18582920285280707], [19.41388142857143, -99.0744863265306, 0.1813265716833273], [19.41388142857143, -99.06836387755102, 0.17272998383730892], [19.41388142857143, -99.06224142857143, 0.1607854751875364], [19.41388142857143, -99.05611897959183, 0.1464523754702276], [19.41388142857143, -99.04999653061225, 0.13075727737123588], [19.41388142857143, -99.04387408163265, 0.1146590464450373], [19.41388142857143, -99.03775163265306, 0.09895036010479585], [19.41388142857143, -99.03162918367346, 0.08420778518710964], [19.41388142857143, -99.02550673469388, 0.07078825980210673], [19.41388142857143, -99.01938428571428, 0.058859564829444426], [19.42000387755102, -99.15407816326531, 0.051050803442628745], [19.42000387755102, -99.14795571428571, 0.06215835523841918], [19.42000387755102, -99.14183326530612, 0.0749410774458764], [19.42000387755102, -99.13571081632654, 0.08938546835579898], [19.42000387755102, -99.12958836734694, 0.10532172395709746], [19.42000387755102, -99.12346591836734, 0.12236880294969608], [19.42000387755102, -99.11734346938775, 0.13989881805040627], [19.42000387755102, -99.11122102040817, 0.15703965520779006], [19.42000387755102, -99.10509857142857, 0.17272998383730284], [19.42000387755102, -99.09897612244897, 0.18582920285281637], [19.42000387755102, -99.09285367346939, 0.19526885859384252], [19.42000387755102, -99.0867312244898, 0.20021679944220763], [19.42000387755102, -99.0806087755102, 0.20021679944220763], [19.42000387755102, -99.0744863265306, 0.19526885859384252], [19.42000387755102, -99.06836387755102, 0.18582920285281637], [19.42000387755102, -99.06224142857143, 0.17272998383730284], [19.42000387755102, -99.05611897959183, 0.15703965520779006], [19.42000387755102, -99.04999653061225, 0.13989881805040627], [19.42000387755102, -99.04387408163265, 0.12236880294969608], [19.42000387755102, -99.03775163265306, 0.10532172395709746], [19.42000387755102, -99.03162918367346, 0.08938546835579898], [19.42000387755102, -99.02550673469388, 0.0749410774458764], [19.42000387755102, -99.01938428571428, 0.06215835523841918], [19.42000387755102, -99.01326183673469, 0.051050803442628745], [19.426126326530614, -99.15407816326531, 0.05287919266955005], [19.426126326530614, -99.14795571428571, 0.06448429239213635], [19.426126326530614, -99.14183326530612, 0.07788022326902776], [19.426126326530614, -99.13571081632654, 0.09306347615394162], [19.426126326530614, -99.12958836734694, 0.10986325999707856], [19.426126326530614, -99.12346591836734, 0.12788129458546388], [19.426126326530614, -99.11734346938775, 0.14645237547025697], [19.426126326530614, -99.11122102040817, 0.16464629408630235], [19.426126326530614, -99.10509857142857, 0.18132657168333502], [19.426126326530614, -99.09897612244897, 0.195268858593858], [19.426126326530614, -99.09285367346939, 0.2053244629359128], [19.426126326530614, -99.0867312244898, 0.21059787586678713], [19.426126326530614, -99.0806087755102, 0.21059787586678713], [19.426126326530614, -99.0744863265306, 0.2053244629359128], [19.426126326530614, -99.06836387755102, 0.195268858593858], [19.426126326530614, -99.06224142857143, 0.18132657168333502], [19.426126326530614, -99.05611897959183, 0.16464629408630235], [19.426126326530614, -99.04999653061225, 0.14645237547025697], [19.426126326530614, -99.04387408163265, 0.12788129458546388], [19.426126326530614, -99.03775163265306, 0.10986325999707856], [19.426126326530614, -99.03162918367346, 0.09306347615394162], [19.426126326530614, -99.02550673469388, 0.07788022326902776], [19.426126326530614, -99.01938428571428, 0.06448429239213635], [19.426126326530614, -99.01326183673469, 0.05287919266955005], [19.432248775510207, -99.15407816326531, 0.05382292188981258], [19.432248775510207, -99.14795571428571, 0.06568754177101352], [19.432248775510207, -99.14183326530612, 0.07940420358987216], [19.432248775510207, -99.13571081632654, 0.0949748404754415], [19.432248775510207, -99.12958836734694, 0.11222829030519405], [19.432248775510207, -99.12346591836734, 0.13075727737122655], [19.432248775510207, -99.11734346938775, 0.14987693301104157], [19.432248775510207, -99.11122102040817, 0.16862633334777277], [19.432248775510207, -99.10509857142857, 0.1858292028528084], [19.432248775510207, -99.09897612244897, 0.20021679944221638], [19.432248775510207, -99.09285367346939, 0.21059787586677936], [19.432248775510207, -99.0867312244898, 0.2160433097668211], [19.432248775510207, -99.0806087755102, 0.2160433097668211], [19.432248775510207, -99.0744863265306, 0.21059787586677936], [19.432248775510207, -99.06836387755102, 0.20021679944221638], [19.432248775510207, -99.06224142857143, 0.1858292028528084], [19.432248775510207, -99.05611897959183, 0.16862633334777277], [19.432248775510207, -99.04999653061225, 0.14987693301104157], [19.432248775510207, -99.04387408163265, 0.13075727737122655], [19.432248775510207, -99.03775163265306, 0.11222829030519405], [19.432248775510207, -99.03162918367346, 0.0949748404754415], [19.432248775510207, -99.02550673469388, 0.07940420358987216], [19.432248775510207, -99.01938428571428, 0.06568754177101352], [19.432248775510207, -99.01326183673469, 0.05382292188981258], [19.438371224489796, -99.15407816326531, 0.05382292188981258], [19.438371224489796, -99.14795571428571, 0.06568754177101352], [19.438371224489796, -99.14183326530612, 0.07940420358987216], [19.438371224489796, -99.13571081632654, 0.0949748404754415], [19.438371224489796, -99.12958836734694, 0.11222829030519405], [19.438371224489796, -99.12346591836734, 0.13075727737122655], [19.438371224489796, -99.11734346938775, 0.14987693301104157], [19.438371224489796, -99.11122102040817, 0.16862633334777277], [19.438371224489796, -99.10509857142857, 0.1858292028528084], [19.438371224489796, -99.09897612244897, 0.20021679944221638], [19.438371224489796, -99.09285367346939, 0.21059787586677936], [19.438371224489796, -99.0867312244898, 0.2160433097668211], [19.438371224489796, -99.0806087755102, 0.2160433097668211], [19.438371224489796, -99.0744863265306, 0.21059787586677936], [19.438371224489796, -99.06836387755102, 0.20021679944221638], [19.438371224489796, -99.06224142857143, 0.1858292028528084], [19.438371224489796, -99.05611897959183, 0.16862633334777277], [19.438371224489796, -99.04999653061225, 0.14987693301104157], [19.438371224489796, -99.04387408163265, 0.13075727737122655], [19.438371224489796, -99.03775163265306, 0.11222829030519405], [19.438371224489796, -99.03162918367346, 0.0949748404754415], [19.438371224489796, -99.02550673469388, 0.07940420358987216], [19.438371224489796, -99.01938428571428, 0.06568754177101352], [19.438371224489796, -99.01326183673469, 0.05382292188981258], [19.44449367346939, -99.15407816326531, 0.05287919266955005], [19.44449367346939, -99.14795571428571, 0.06448429239213635], [19.44449367346939, -99.14183326530612, 0.07788022326902776], [19.44449367346939, -99.13571081632654, 0.09306347615394162], [19.44449367346939, -99.12958836734694, 0.10986325999707856], [19.44449367346939, -99.12346591836734, 0.12788129458546388], [19.44449367346939, -99.11734346938775, 0.14645237547025697], [19.44449367346939, -99.11122102040817, 0.16464629408630235], [19.44449367346939, -99.10509857142857, 0.18132657168333502], [19.44449367346939, -99.09897612244897, 0.195268858593858], [19.44449367346939, -99.09285367346939, 0.2053244629359128], [19.44449367346939, -99.0867312244898, 0.21059787586678713], [19.44449367346939, -99.0806087755102, 0.21059787586678713], [19.44449367346939, -99.0744863265306, 0.2053244629359128], [19.44449367346939, -99.06836387755102, 0.195268858593858], [19.44449367346939, -99.06224142857143, 0.18132657168333502], [19.44449367346939, -99.05611897959183, 0.16464629408630235], [19.44449367346939, -99.04999653061225, 0.14645237547025697], [19.44449367346939, -99.04387408163265, 0.12788129458546388], [19.44449367346939, -99.03775163265306, 0.10986325999707856], [19.44449367346939, -99.03162918367346, 0.09306347615394162], [19.44449367346939, -99.02550673469388, 0.07788022326902776], [19.44449367346939, -99.01938428571428, 0.06448429239213635], [19.44449367346939, -99.01326183673469, 0.05287919266955005], [19.45061612244898, -99.15407816326531, 0.051050803442628745], [19.45061612244898, -99.14795571428571, 0.06215835523841918], [19.45061612244898, -99.14183326530612, 0.0749410774458764], [19.45061612244898, -99.13571081632654, 0.08938546835579898], [19.45061612244898, -99.12958836734694, 0.10532172395709746], [19.45061612244898, -99.12346591836734, 0.12236880294969608], [19.45061612244898, -99.11734346938775, 0.13989881805040627], [19.45061612244898, -99.11122102040817, 0.15703965520779006], [19.45061612244898, -99.10509857142857, 0.17272998383730284], [19.45061612244898, -99.09897612244897, 0.18582920285281637], [19.45061612244898, -99.09285367346939, 0.19526885859384252], [19.45061612244898, -99.0867312244898, 0.20021679944220763], [19.45061612244898, -99.0806087755102, 0.20021679944220763], [19.45061612244898, -99.0744863265306, 0.19526885859384252], [19.45061612244898, -99.06836387755102, 0.18582920285281637], [19.45061612244898, -99.06224142857143, 0.17272998383730284], [19.45061612244898, -99.05611897959183, 0.15703965520779006], [19.45061612244898, -99.04999653061225, 0.13989881805040627], [19.45061612244898, -99.04387408163265, 0.12236880294969608], [19.45061612244898, -99.03775163265306, 0.10532172395709746], [19.45061612244898, -99.03162918367346, 0.08938546835579898], [19.45061612244898, -99.02550673469388, 0.0749410774458764], [19.45061612244898, -99.01938428571428, 0.06215835523841918], [19.45061612244898, -99.01326183673469, 0.051050803442628745], [19.456738571428573, -99.14795571428571, 0.058859564829444426], [19.456738571428573, -99.14183326530612, 0.07078825980210673], [19.456738571428573, -99.13571081632654, 0.08420778518710964], [19.456738571428573, -99.12958836734694, 0.09895036010479585], [19.456738571428573, -99.12346591836734, 0.1146590464450373], [19.456738571428573, -99.11734346938775, 0.13075727737123588], [19.456738571428573, -99.11122102040817, 0.1464523754702276], [19.456738571428573, -99.10509857142857, 0.1607854751875364], [19.456738571428573, -99.09897612244897, 0.17272998383730892], [19.456738571428573, -99.09285367346939, 0.1813265716833273], [19.456738571428573, -99.0867312244898, 0.18582920285280707], [19.456738571428573, -99.0806087755102, 0.18582920285280707], [19.456738571428573, -99.0744863265306, 0.1813265716833273], [19.456738571428573, -99.06836387755102, 0.17272998383730892], [19.456738571428573, -99.06224142857143, 0.1607854751875364], [19.456738571428573, -99.05611897959183, 0.1464523754702276], [19.456738571428573, -99.04999653061225, 0.13075727737123588], [19.456738571428573, -99.04387408163265, 0.1146590464450373], [19.456738571428573, -99.03775163265306, 0.09895036010479585], [19.456738571428573, -99.03162918367346, 0.08420778518710964], [19.456738571428573, -99.02550673469388, 0.07078825980210673], [19.456738571428573, -99.01938428571428, 0.058859564829444426], [19.462861020408162, -99.14795571428571, 0.05478707010212104], [19.462861020408162, -99.14183326530612, 0.06568754177102376], [19.462861020408162, -99.13571081632654, 0.07788022326900854], [19.462861020408162, -99.12958836734694, 0.0912008702107089], [19.462861020408162, -99.12346591836734, 0.10532172395711221], [19.462861020408162, -99.11734346938775, 0.11972689947019648], [19.462861020408162, -99.11122102040817, 0.13371685894403396], [19.462861020408162, -99.10509857142857, 0.14645237547024523], [19.462861020408162, -99.09897612244897, 0.15703965520781468], [19.462861020408162, -99.09285367346939, 0.16464629408631598], [19.462861020408162, -99.0867312244898, 0.1686263333477927], [19.462861020408162, -99.0806087755102, 0.1686263333477927], [19.462861020408162, -99.0744863265306, 0.16464629408631598], [19.462861020408162, -99.06836387755102, 0.15703965520781468], [19.462861020408162, -99.06224142857143, 0.14645237547024523], [19.462861020408162, -99.05611897959183, 0.13371685894403396], [19.462861020408162, -99.04999653061225, 0.11972689947019648], [19.462861020408162, -99.04387408163265, 0.10532172395711221], [19.462861020408162, -99.03775163265306, 0.0912008702107089], [19.462861020408162, -99.03162918367346, 0.07788022326900854], [19.462861020408162, -99.02550673469388, 0.06568754177102376], [19.462861020408162, -99.01938428571428, 0.05478707010212104], [19.468983469387755, -99.14795571428571, 0.05016509464519691], [19.468983469387755, -99.14183326530612, 0.05993477319318948], [19.468983469387755, -99.13571081632654, 0.07078825980209007], [19.468983469387755, -99.12958836734694, 0.08256676263563502], [19.468983469387755, -99.12346591836734, 0.09497484047546621], [19.468983469387755, -99.11734346938775, 0.10756177187227145], [19.468983469387755, -99.11122102040817, 0.11972689947017459], [19.468983469387755, -99.10509857142857, 0.13075727737122655], [19.468983469387755, -99.09897612244897, 0.13989881805040072], [19.468983469387755, -99.09285367346939, 0.14645237547024031], [19.468983469387755, -99.0867312244898, 0.14987693301102947], [19.468983469387755, -99.0806087755102, 0.14987693301102947], [19.468983469387755, -99.0744863265306, 0.14645237547024031], [19.468983469387755, -99.06836387755102, 0.13989881805040072], [19.468983469387755, -99.06224142857143, 0.13075727737122655], [19.468983469387755, -99.05611897959183, 0.11972689947017459], [19.468983469387755, -99.04999653061225, 0.10756177187227145], [19.468983469387755, -99.04387408163265, 0.09497484047546621], [19.468983469387755, -99.03775163265306, 0.08256676263563502], [19.468983469387755, -99.03162918367346, 0.07078825980209007], [19.468983469387755, -99.02550673469388, 0.05993477319318948], [19.468983469387755, -99.01938428571428, 0.05016509464519691], [19.475105918367348, -99.14183326530612, 0.053822921889827804], [19.475105918367348, -99.13571081632654, 0.06330815657714589], [19.475105918367348, -99.12958836734694, 0.0735237218773369], [19.475105918367348, -99.12346591836734, 0.08420778518713086], [19.475105918367348, -99.11734346938775, 0.09497484047547242], [19.475105918367348, -99.11122102040817, 0.10532172395710067], [19.475105918367348, -99.10509857142857, 0.1146590464450373], [19.475105918367348, -99.09897612244897, 0.12236880294969994], [19.475105918367348, -99.09285367346939, 0.1278812945854589], [19.475105918367348, -99.0867312244898, 0.13075727737122572], [19.475105918367348, -99.0806087755102, 0.13075727737122572], [19.475105918367348, -99.0744863265306, 0.1278812945854589], [19.475105918367348, -99.06836387755102, 0.12236880294969994], [19.475105918367348, -99.06224142857143, 0.1146590464450373], [19.475105918367348, -99.05611897959183, 0.10532172395710067], [19.475105918367348, -99.04999653061225, 0.09497484047547242], [19.475105918367348, -99.04387408163265, 0.08420778518713086], [19.475105918367348, -99.03775163265306, 0.0735237218773369], [19.475105918367348, -99.03162918367346, 0.06330815657714589], [19.475105918367348, -99.02550673469388, 0.053822921889827804], [19.48122836734694, -99.13571081632654, 0.055772207847349126], [19.48122836734694, -99.12958836734694, 0.06448429239213532], [19.48122836734694, -99.12346591836734, 0.07352372187734299], [19.48122836734694, -99.11734346938775, 0.08256676263564722], [19.48122836734694, -99.11122102040817, 0.0912008702107073], [19.48122836734694, -99.10509857142857, 0.09895036010480475], [19.48122836734694, -99.09897612244897, 0.10532172395711027], [19.48122836734694, -99.09285367346939, 0.10986325999708466], [19.48122836734694, -99.0867312244898, 0.11222829030520377], [19.48122836734694, -99.0806087755102, 0.11222829030520377], [19.48122836734694, -99.0744863265306, 0.10986325999708466], [19.48122836734694, -99.06836387755102, 0.10532172395711027], [19.48122836734694, -99.06224142857143, 0.09895036010480475], [19.48122836734694, -99.05611897959183, 0.0912008702107073], [19.48122836734694, -99.04999653061225, 0.08256676263564722], [19.48122836734694, -99.04387408163265, 0.07352372187734299], [19.48122836734694, -99.03775163265306, 0.06448429239213532], [19.48122836734694, -99.03162918367346, 0.055772207847349126], [19.487350816326533, -99.12958836734694, 0.05577220784735463], [19.487350816326533, -99.12346591836734, 0.06330815657715735], [19.487350816326533, -99.11734346938775, 0.07078825980210753], [19.487350816326533, -99.11122102040817, 0.07788022326901552], [19.487350816326533, -99.10509857142857, 0.08420778518712607], [19.487350816326533, -99.09897612244897, 0.08938546835581929], [19.487350816326533, -99.09285367346939, 0.09306347615395695], [19.487350816326533, -99.0867312244898, 0.09497484047546008], [19.487350816326533, -99.0806087755102, 0.09497484047546008], [19.487350816326533, -99.0744863265306, 0.09306347615395695], [19.487350816326533, -99.06836387755102, 0.08938546835581929], [19.487350816326533, -99.06224142857143, 0.08420778518712607], [19.487350816326533, -99.05611897959183, 0.07788022326901552], [19.487350816326533, -99.04999653061225, 0.07078825980210753], [19.487350816326533, -99.04387408163265, 0.06330815657715735], [19.487350816326533, -99.03775163265306, 0.05577220784735463], [19.493473265306122, -99.12346591836734, 0.053822921889827804], [19.493473265306122, -99.11734346938775, 0.05993477319319296], [19.493473265306122, -99.11122102040817, 0.0656875417710174], [19.493473265306122, -99.10509857142857, 0.07078825980210673], [19.493473265306122, -99.09897612244897, 0.07494107744587847], [19.493473265306122, -99.09285367346939, 0.07788022326902512], [19.493473265306122, -99.0867312244898, 0.0794042035898717], [19.493473265306122, -99.0806087755102, 0.0794042035898717], [19.493473265306122, -99.0744863265306, 0.07788022326902512], [19.493473265306122, -99.06836387755102, 0.07494107744587847], [19.493473265306122, -99.06224142857143, 0.07078825980210673], [19.493473265306122, -99.05611897959183, 0.0656875417710174], [19.493473265306122, -99.04999653061225, 0.05993477319319296], [19.493473265306122, -99.04387408163265, 0.053822921889827804], [19.499595714285714, -99.11734346938775, 0.05016509464520506], [19.499595714285714, -99.11122102040817, 0.054787070102121915], [19.499595714285714, -99.10509857142857, 0.05885956482945091], [19.499595714285714, -99.09897612244897, 0.062158355238427755], [19.499595714285714, -99.09285367346939, 0.06448429239214157], [19.499595714285714, -99.0867312244898, 0.06568754177102061], [19.499595714285714, -99.0806087755102, 0.06568754177102061], [19.499595714285714, -99.0744863265306, 0.06448429239214157], [19.499595714285714, -99.06836387755102, 0.062158355238427755], [19.499595714285714, -99.06224142857143, 0.05885956482945091], [19.499595714285714, -99.05611897959183, 0.054787070102121915], [19.499595714285714, -99.04999653061225, 0.05016509464520506], [19.505718163265307, -99.09897612244897, 0.051050803442641984], [19.505718163265307, -99.09285367346939, 0.0528791926695609], [19.505718163265307, -99.0867312244898, 0.05382292188982504], [19.505718163265307, -99.0806087755102, 0.05382292188982504], [19.505718163265307, -99.0744863265306, 0.0528791926695609], [19.505718163265307, -99.06836387755102, 0.051050803442641984]],
+    geo_json_fbfa58eed47a6d0f8ba6a3538a99b211.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["zona"];
+    let aliases = ["PM2.5 simulado:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_fbfa58eed47a6d0f8ba6a3538a99b211.addTo(feature_group_d489889fd62160e37b3598b2c0ef457b);
+        
+    
+            var feature_group_cbb63d7217a9e4a061253065145312a0 = L.featureGroup(
                 {
-  "minOpacity": 0.5,
-  "maxZoom": 13,
-  "radius": 15,
-  "blur": 10,
-  "gradient": {
-  0.0: "blue",
-  0.2: "cyan",
-  0.4: "lime",
-  0.6: "yellow",
-  0.8: "orange",
-  1.0: "red",
-},
 }
             );
         
     
-            heat_map_feb545479a4774923bcc29ee1cea762e.addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+        function geo_json_1e2f66cf18745f24e732d6c1906aa479_styler(feature) {
+            switch(feature.properties.zona) {
+                case "10 a 20 \u00b5g/m\u00b3": 
+                    return {"color": "#fcd5ce", "fillColor": "#fcd5ce", "fillOpacity": 0.5, "weight": 1.5};
+                case "20 a 30 \u00b5g/m\u00b3": 
+                    return {"color": "#f7a8b8", "fillColor": "#f7a8b8", "fillOpacity": 0.5, "weight": 1.5};
+                case "30 a 40 \u00b5g/m\u00b3": 
+                    return {"color": "#e5739d", "fillColor": "#e5739d", "fillOpacity": 0.5, "weight": 1.5};
+                default:
+                    return {"color": "#c2407f", "fillColor": "#c2407f", "fillOpacity": 0.5, "weight": 1.5};
+            }
+        }
+
+        function geo_json_1e2f66cf18745f24e732d6c1906aa479_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_1e2f66cf18745f24e732d6c1906aa479 = L.geoJson(null, {
+                onEachFeature: geo_json_1e2f66cf18745f24e732d6c1906aa479_onEachFeature,
+            
+                style: geo_json_1e2f66cf18745f24e732d6c1906aa479_styler,
+            ...{
+}
+        });
+
+        function geo_json_1e2f66cf18745f24e732d6c1906aa479_add (data) {
+            geo_json_1e2f66cf18745f24e732d6c1906aa479
+                .addData(data);
+        }
+            geo_json_1e2f66cf18745f24e732d6c1906aa479_add({"features": [{"geometry": {"coordinates": [[[[-99.09854, 19.36613], [-99.09751, 19.3659], [-99.09499, 19.36543], [-99.09248, 19.36507], [-99.08996, 19.3648], [-99.08744, 19.36462], [-99.08493, 19.36453], [-99.08241, 19.36453], [-99.0799, 19.36462], [-99.07738, 19.3648], [-99.07486, 19.36507], [-99.07235, 19.36543], [-99.06983, 19.3659], [-99.0688, 19.36613], [-99.06732, 19.36644], [-99.0648, 19.36708], [-99.06229, 19.36783], [-99.05992, 19.36864], [-99.05977, 19.36869], [-99.05725, 19.36964], [-99.05474, 19.37071], [-99.05379, 19.37116], [-99.05222, 19.3719], [-99.04971, 19.37321], [-99.04889, 19.37367], [-99.04719, 19.37465], [-99.04477, 19.37619], [-99.04468, 19.37625], [-99.04216, 19.37798], [-99.04119, 19.37871], [-99.03964, 19.37989], [-99.03803, 19.38122], [-99.03713, 19.38199], [-99.0352, 19.38374], [-99.03461, 19.38429], [-99.03265, 19.38625], [-99.0321, 19.38684], [-99.03035, 19.38877], [-99.02958, 19.38967], [-99.02825, 19.39128], [-99.02707, 19.39283], [-99.02634, 19.3938], [-99.02461, 19.39632], [-99.02455, 19.39641], [-99.02301, 19.39883], [-99.02203, 19.40053], [-99.02157, 19.40135], [-99.02026, 19.40386], [-99.01952, 19.40543], [-99.01907, 19.40638], [-99.018, 19.40889], [-99.01705, 19.41141], [-99.017, 19.41156], [-99.01619, 19.41393], [-99.01544, 19.41644], [-99.0148, 19.41896], [-99.01449, 19.42044], [-99.01426, 19.42147], [-99.01379, 19.42399], [-99.01343, 19.4265], [-99.01316, 19.42902], [-99.01298, 19.43154], [-99.01289, 19.43405], [-99.01289, 19.43657], [-99.01298, 19.43908], [-99.01316, 19.4416], [-99.01343, 19.44412], [-99.01379, 19.44663], [-99.01426, 19.44915], [-99.01449, 19.45018], [-99.0148, 19.45166], [-99.01544, 19.45418], [-99.01619, 19.45669], [-99.017, 19.45906], [-99.01705, 19.45921], [-99.018, 19.46173], [-99.01907, 19.46424], [-99.01952, 19.46519], [-99.02026, 19.46676], [-99.02157, 19.46927], [-99.02203, 19.47009], [-99.02301, 19.47179], [-99.02455, 19.47421], [-99.02461, 19.4743], [-99.02634, 19.47682], [-99.02707, 19.47779], [-99.02825, 19.47934], [-99.02958, 19.48095], [-99.03035, 19.48185], [-99.0321, 19.48378], [-99.03265, 19.48437], [-99.03461, 19.48633], [-99.0352, 19.48688], [-99.03713, 19.48863], [-99.03803, 19.4894], [-99.03964, 19.49073], [-99.04119, 19.49191], [-99.04216, 19.49264], [-99.04468, 19.49437], [-99.04477, 19.49443], [-99.04719, 19.49597], [-99.04889, 19.49695], [-99.04971, 19.49741], [-99.05222, 19.49872], [-99.05379, 19.49946], [-99.05474, 19.49991], [-99.05725, 19.50098], [-99.05977, 19.50193], [-99.05992, 19.50198], [-99.06229, 19.50279], [-99.0648, 19.50354], [-99.06732, 19.50418], [-99.0688, 19.50449], [-99.06983, 19.50472], [-99.07235, 19.50519], [-99.07486, 19.50555], [-99.07738, 19.50582], [-99.0799, 19.506], [-99.08241, 19.50609], [-99.08493, 19.50609], [-99.08744, 19.506], [-99.08996, 19.50582], [-99.09248, 19.50555], [-99.09499, 19.50519], [-99.09751, 19.50472], [-99.09854, 19.50449], [-99.10002, 19.50418], [-99.10254, 19.50354], [-99.10505, 19.50279], [-99.10742, 19.50198], [-99.10757, 19.50193], [-99.11009, 19.50098], [-99.1126, 19.49991], [-99.11355, 19.49946], [-99.11512, 19.49872], [-99.11763, 19.49741], [-99.11845, 19.49695], [-99.12015, 19.49597], [-99.12257, 19.49443], [-99.12266, 19.49437], [-99.12518, 19.49264], [-99.12615, 19.49191], [-99.1277, 19.49073], [-99.12931, 19.4894], [-99.13021, 19.48863], [-99.13214, 19.48688], [-99.13273, 19.48633], [-99.13469, 19.48437], [-99.13524, 19.48378], [-99.13699, 19.48185], [-99.13776, 19.48095], [-99.13909, 19.47934], [-99.14027, 19.47779], [-99.141, 19.47682], [-99.14273, 19.4743], [-99.14279, 19.47421], [-99.14433, 19.47179], [-99.14531, 19.47009], [-99.14577, 19.46927], [-99.14708, 19.46676], [-99.14782, 19.46519], [-99.14827, 19.46424], [-99.14934, 19.46173], [-99.15029, 19.45921], [-99.15034, 19.45906], [-99.15115, 19.45669], [-99.1519, 19.45418], [-99.15254, 19.45166], [-99.15285, 19.45018], [-99.15308, 19.44915], [-99.15355, 19.44663], [-99.15391, 19.44412], [-99.15418, 19.4416], [-99.15436, 19.43908], [-99.15445, 19.43657], [-99.15445, 19.43405], [-99.15436, 19.43154], [-99.15418, 19.42902], [-99.15391, 19.4265], [-99.15355, 19.42399], [-99.15308, 19.42147], [-99.15285, 19.42044], [-99.15254, 19.41896], [-99.1519, 19.41644], [-99.15115, 19.41393], [-99.15034, 19.41156], [-99.15029, 19.41141], [-99.14934, 19.40889], [-99.14827, 19.40638], [-99.14782, 19.40543], [-99.14708, 19.40386], [-99.14577, 19.40135], [-99.14531, 19.40053], [-99.14433, 19.39883], [-99.14279, 19.39641], [-99.14273, 19.39632], [-99.141, 19.3938], [-99.14027, 19.39283], [-99.13909, 19.39128], [-99.13776, 19.38967], [-99.13699, 19.38877], [-99.13524, 19.38684], [-99.13469, 19.38625], [-99.13273, 19.38429], [-99.13214, 19.38374], [-99.13021, 19.38199], [-99.12931, 19.38122], [-99.1277, 19.37989], [-99.12615, 19.37871], [-99.12518, 19.37798], [-99.12266, 19.37625], [-99.12257, 19.37619], [-99.12015, 19.37465], [-99.11845, 19.37367], [-99.11763, 19.37321], [-99.11512, 19.3719], [-99.11355, 19.37116], [-99.1126, 19.37071], [-99.11009, 19.36964], [-99.10757, 19.36869], [-99.10742, 19.36864], [-99.10505, 19.36783], [-99.10254, 19.36708], [-99.10002, 19.36644], [-99.09854, 19.36613]], [[-99.09499, 19.3887], [-99.09523, 19.38877], [-99.09751, 19.38938], [-99.10002, 19.39021], [-99.10254, 19.39122], [-99.10269, 19.39128], [-99.10505, 19.39237], [-99.10757, 19.39373], [-99.10769, 19.3938], [-99.11009, 19.39528], [-99.11158, 19.39632], [-99.1126, 19.39706], [-99.11481, 19.39883], [-99.11512, 19.3991], [-99.11753, 19.40135], [-99.11763, 19.40145], [-99.11988, 19.40386], [-99.12015, 19.40417], [-99.12192, 19.40638], [-99.12266, 19.4074], [-99.1237, 19.40889], [-99.12518, 19.41129], [-99.12525, 19.41141], [-99.12661, 19.41393], [-99.1277, 19.41629], [-99.12776, 19.41644], [-99.12877, 19.41896], [-99.1296, 19.42147], [-99.13021, 19.42375], [-99.13028, 19.42399], [-99.13082, 19.4265], [-99.13123, 19.42902], [-99.13149, 19.43154], [-99.13163, 19.43405], [-99.13163, 19.43657], [-99.13149, 19.43908], [-99.13123, 19.4416], [-99.13082, 19.44412], [-99.13028, 19.44663], [-99.13021, 19.44687], [-99.1296, 19.44915], [-99.12877, 19.45166], [-99.12776, 19.45418], [-99.1277, 19.45433], [-99.12661, 19.45669], [-99.12525, 19.45921], [-99.12518, 19.45933], [-99.1237, 19.46173], [-99.12266, 19.46322], [-99.12192, 19.46424], [-99.12015, 19.46645], [-99.11988, 19.46676], [-99.11763, 19.46917], [-99.11753, 19.46927], [-99.11512, 19.47152], [-99.11481, 19.47179], [-99.1126, 19.47356], [-99.11158, 19.4743], [-99.11009, 19.47534], [-99.10769, 19.47682], [-99.10757, 19.47689], [-99.10505, 19.47825], [-99.10269, 19.47934], [-99.10254, 19.4794], [-99.10002, 19.48041], [-99.09751, 19.48124], [-99.09523, 19.48185], [-99.09499, 19.48192], [-99.09248, 19.48246], [-99.08996, 19.48287], [-99.08744, 19.48313], [-99.08493, 19.48327], [-99.08241, 19.48327], [-99.0799, 19.48313], [-99.07738, 19.48287], [-99.07486, 19.48246], [-99.07235, 19.48192], [-99.07211, 19.48185], [-99.06983, 19.48124], [-99.06732, 19.48041], [-99.0648, 19.4794], [-99.06465, 19.47934], [-99.06229, 19.47825], [-99.05977, 19.47689], [-99.05965, 19.47682], [-99.05725, 19.47534], [-99.05576, 19.4743], [-99.05474, 19.47356], [-99.05253, 19.47179], [-99.05222, 19.47152], [-99.04981, 19.46927], [-99.04971, 19.46917], [-99.04746, 19.46676], [-99.04719, 19.46645], [-99.04542, 19.46424], [-99.04468, 19.46322], [-99.04364, 19.46173], [-99.04216, 19.45933], [-99.04209, 19.45921], [-99.04073, 19.45669], [-99.03964, 19.45433], [-99.03958, 19.45418], [-99.03857, 19.45166], [-99.03774, 19.44915], [-99.03713, 19.44687], [-99.03706, 19.44663], [-99.03652, 19.44412], [-99.03611, 19.4416], [-99.03585, 19.43908], [-99.03571, 19.43657], [-99.03571, 19.43405], [-99.03585, 19.43154], [-99.03611, 19.42902], [-99.03652, 19.4265], [-99.03706, 19.42399], [-99.03713, 19.42375], [-99.03774, 19.42147], [-99.03857, 19.41896], [-99.03958, 19.41644], [-99.03964, 19.41629], [-99.04073, 19.41393], [-99.04209, 19.41141], [-99.04216, 19.41129], [-99.04364, 19.40889], [-99.04468, 19.4074], [-99.04542, 19.40638], [-99.04719, 19.40417], [-99.04746, 19.40386], [-99.04971, 19.40145], [-99.04981, 19.40135], [-99.05222, 19.3991], [-99.05253, 19.39883], [-99.05474, 19.39706], [-99.05576, 19.39632], [-99.05725, 19.39528], [-99.05965, 19.3938], [-99.05977, 19.39373], [-99.06229, 19.39237], [-99.06465, 19.39128], [-99.0648, 19.39122], [-99.06732, 19.39021], [-99.06983, 19.38938], [-99.07211, 19.38877], [-99.07235, 19.3887], [-99.07486, 19.38816], [-99.07738, 19.38775], [-99.0799, 19.38749], [-99.08241, 19.38735], [-99.08493, 19.38735], [-99.08744, 19.38749], [-99.08996, 19.38775], [-99.09248, 19.38816], [-99.09499, 19.3887]]]], "type": "MultiPolygon"}, "properties": {"color": "#fcd5ce", "zona": "10 a 20 \u00b5g/m\u00b3"}, "type": "Feature"}, {"geometry": {"coordinates": [[[[-99.09523, 19.38877], [-99.09499, 19.3887], [-99.09248, 19.38816], [-99.08996, 19.38775], [-99.08744, 19.38749], [-99.08493, 19.38735], [-99.08241, 19.38735], [-99.0799, 19.38749], [-99.07738, 19.38775], [-99.07486, 19.38816], [-99.07235, 19.3887], [-99.07211, 19.38877], [-99.06983, 19.38938], [-99.06732, 19.39021], [-99.0648, 19.39122], [-99.06465, 19.39128], [-99.06229, 19.39237], [-99.05977, 19.39373], [-99.05965, 19.3938], [-99.05725, 19.39528], [-99.05576, 19.39632], [-99.05474, 19.39706], [-99.05253, 19.39883], [-99.05222, 19.3991], [-99.04981, 19.40135], [-99.04971, 19.40145], [-99.04746, 19.40386], [-99.04719, 19.40417], [-99.04542, 19.40638], [-99.04468, 19.4074], [-99.04364, 19.40889], [-99.04216, 19.41129], [-99.04209, 19.41141], [-99.04073, 19.41393], [-99.03964, 19.41629], [-99.03958, 19.41644], [-99.03857, 19.41896], [-99.03774, 19.42147], [-99.03713, 19.42375], [-99.03706, 19.42399], [-99.03652, 19.4265], [-99.03611, 19.42902], [-99.03585, 19.43154], [-99.03571, 19.43405], [-99.03571, 19.43657], [-99.03585, 19.43908], [-99.03611, 19.4416], [-99.03652, 19.44412], [-99.03706, 19.44663], [-99.03713, 19.44687], [-99.03774, 19.44915], [-99.03857, 19.45166], [-99.03958, 19.45418], [-99.03964, 19.45433], [-99.04073, 19.45669], [-99.04209, 19.45921], [-99.04216, 19.45933], [-99.04364, 19.46173], [-99.04468, 19.46322], [-99.04542, 19.46424], [-99.04719, 19.46645], [-99.04746, 19.46676], [-99.04971, 19.46917], [-99.04981, 19.46927], [-99.05222, 19.47152], [-99.05253, 19.47179], [-99.05474, 19.47356], [-99.05576, 19.4743], [-99.05725, 19.47534], [-99.05965, 19.47682], [-99.05977, 19.47689], [-99.06229, 19.47825], [-99.06465, 19.47934], [-99.0648, 19.4794], [-99.06732, 19.48041], [-99.06983, 19.48124], [-99.07211, 19.48185], [-99.07235, 19.48192], [-99.07486, 19.48246], [-99.07738, 19.48287], [-99.0799, 19.48313], [-99.08241, 19.48327], [-99.08493, 19.48327], [-99.08744, 19.48313], [-99.08996, 19.48287], [-99.09248, 19.48246], [-99.09499, 19.48192], [-99.09523, 19.48185], [-99.09751, 19.48124], [-99.10002, 19.48041], [-99.10254, 19.4794], [-99.10269, 19.47934], [-99.10505, 19.47825], [-99.10757, 19.47689], [-99.10769, 19.47682], [-99.11009, 19.47534], [-99.11158, 19.4743], [-99.1126, 19.47356], [-99.11481, 19.47179], [-99.11512, 19.47152], [-99.11753, 19.46927], [-99.11763, 19.46917], [-99.11988, 19.46676], [-99.12015, 19.46645], [-99.12192, 19.46424], [-99.12266, 19.46322], [-99.1237, 19.46173], [-99.12518, 19.45933], [-99.12525, 19.45921], [-99.12661, 19.45669], [-99.1277, 19.45433], [-99.12776, 19.45418], [-99.12877, 19.45166], [-99.1296, 19.44915], [-99.13021, 19.44687], [-99.13028, 19.44663], [-99.13082, 19.44412], [-99.13123, 19.4416], [-99.13149, 19.43908], [-99.13163, 19.43657], [-99.13163, 19.43405], [-99.13149, 19.43154], [-99.13123, 19.42902], [-99.13082, 19.4265], [-99.13028, 19.42399], [-99.13021, 19.42375], [-99.1296, 19.42147], [-99.12877, 19.41896], [-99.12776, 19.41644], [-99.1277, 19.41629], [-99.12661, 19.41393], [-99.12525, 19.41141], [-99.12518, 19.41129], [-99.1237, 19.40889], [-99.12266, 19.4074], [-99.12192, 19.40638], [-99.12015, 19.40417], [-99.11988, 19.40386], [-99.11763, 19.40145], [-99.11753, 19.40135], [-99.11512, 19.3991], [-99.11481, 19.39883], [-99.1126, 19.39706], [-99.11158, 19.39632], [-99.11009, 19.39528], [-99.10769, 19.3938], [-99.10757, 19.39373], [-99.10505, 19.39237], [-99.10269, 19.39128], [-99.10254, 19.39122], [-99.10002, 19.39021], [-99.09751, 19.38938], [-99.09523, 19.38877]], [[-99.09248, 19.40601], [-99.09357, 19.40638], [-99.09499, 19.40689], [-99.09751, 19.40803], [-99.09908, 19.40889], [-99.10002, 19.40946], [-99.10254, 19.41122], [-99.10277, 19.41141], [-99.10505, 19.41344], [-99.10554, 19.41393], [-99.10757, 19.41621], [-99.10776, 19.41644], [-99.10952, 19.41896], [-99.11009, 19.4199], [-99.11095, 19.42147], [-99.11209, 19.42399], [-99.1126, 19.42541], [-99.11297, 19.4265], [-99.11361, 19.42902], [-99.11403, 19.43154], [-99.11424, 19.43405], [-99.11424, 19.43657], [-99.11403, 19.43908], [-99.11361, 19.4416], [-99.11297, 19.44412], [-99.1126, 19.44521], [-99.11209, 19.44663], [-99.11095, 19.44915], [-99.11009, 19.45072], [-99.10952, 19.45166], [-99.10776, 19.45418], [-99.10757, 19.45441], [-99.10554, 19.45669], [-99.10505, 19.45718], [-99.10277, 19.45921], [-99.10254, 19.4594], [-99.10002, 19.46116], [-99.09908, 19.46173], [-99.09751, 19.46259], [-99.09499, 19.46373], [-99.09357, 19.46424], [-99.09248, 19.46461], [-99.08996, 19.46525], [-99.08744, 19.46567], [-99.08493, 19.46588], [-99.08241, 19.46588], [-99.0799, 19.46567], [-99.07738, 19.46525], [-99.07486, 19.46461], [-99.07377, 19.46424], [-99.07235, 19.46373], [-99.06983, 19.46259], [-99.06826, 19.46173], [-99.06732, 19.46116], [-99.0648, 19.4594], [-99.06457, 19.45921], [-99.06229, 19.45718], [-99.0618, 19.45669], [-99.05977, 19.45441], [-99.05958, 19.45418], [-99.05782, 19.45166], [-99.05725, 19.45072], [-99.05639, 19.44915], [-99.05525, 19.44663], [-99.05474, 19.44521], [-99.05437, 19.44412], [-99.05373, 19.4416], [-99.05331, 19.43908], [-99.0531, 19.43657], [-99.0531, 19.43405], [-99.05331, 19.43154], [-99.05373, 19.42902], [-99.05437, 19.4265], [-99.05474, 19.42541], [-99.05525, 19.42399], [-99.05639, 19.42147], [-99.05725, 19.4199], [-99.05782, 19.41896], [-99.05958, 19.41644], [-99.05977, 19.41621], [-99.0618, 19.41393], [-99.06229, 19.41344], [-99.06457, 19.41141], [-99.0648, 19.41122], [-99.06732, 19.40946], [-99.06826, 19.40889], [-99.06983, 19.40803], [-99.07235, 19.40689], [-99.07377, 19.40638], [-99.07486, 19.40601], [-99.07738, 19.40537], [-99.0799, 19.40495], [-99.08241, 19.40474], [-99.08493, 19.40474], [-99.08744, 19.40495], [-99.08996, 19.40537], [-99.09248, 19.40601]]]], "type": "MultiPolygon"}, "properties": {"color": "#f7a8b8", "zona": "20 a 30 \u00b5g/m\u00b3"}, "type": "Feature"}, {"geometry": {"coordinates": [[[[-99.09357, 19.40638], [-99.09248, 19.40601], [-99.08996, 19.40537], [-99.08744, 19.40495], [-99.08493, 19.40474], [-99.08241, 19.40474], [-99.0799, 19.40495], [-99.07738, 19.40537], [-99.07486, 19.40601], [-99.07377, 19.40638], [-99.07235, 19.40689], [-99.06983, 19.40803], [-99.06826, 19.40889], [-99.06732, 19.40946], [-99.0648, 19.41122], [-99.06457, 19.41141], [-99.06229, 19.41344], [-99.0618, 19.41393], [-99.05977, 19.41621], [-99.05958, 19.41644], [-99.05782, 19.41896], [-99.05725, 19.4199], [-99.05639, 19.42147], [-99.05525, 19.42399], [-99.05474, 19.42541], [-99.05437, 19.4265], [-99.05373, 19.42902], [-99.05331, 19.43154], [-99.0531, 19.43405], [-99.0531, 19.43657], [-99.05331, 19.43908], [-99.05373, 19.4416], [-99.05437, 19.44412], [-99.05474, 19.44521], [-99.05525, 19.44663], [-99.05639, 19.44915], [-99.05725, 19.45072], [-99.05782, 19.45166], [-99.05958, 19.45418], [-99.05977, 19.45441], [-99.0618, 19.45669], [-99.06229, 19.45718], [-99.06457, 19.45921], [-99.0648, 19.4594], [-99.06732, 19.46116], [-99.06826, 19.46173], [-99.06983, 19.46259], [-99.07235, 19.46373], [-99.07377, 19.46424], [-99.07486, 19.46461], [-99.07738, 19.46525], [-99.0799, 19.46567], [-99.08241, 19.46588], [-99.08493, 19.46588], [-99.08744, 19.46567], [-99.08996, 19.46525], [-99.09248, 19.46461], [-99.09357, 19.46424], [-99.09499, 19.46373], [-99.09751, 19.46259], [-99.09908, 19.46173], [-99.10002, 19.46116], [-99.10254, 19.4594], [-99.10277, 19.45921], [-99.10505, 19.45718], [-99.10554, 19.45669], [-99.10757, 19.45441], [-99.10776, 19.45418], [-99.10952, 19.45166], [-99.11009, 19.45072], [-99.11095, 19.44915], [-99.11209, 19.44663], [-99.1126, 19.44521], [-99.11297, 19.44412], [-99.11361, 19.4416], [-99.11403, 19.43908], [-99.11424, 19.43657], [-99.11424, 19.43405], [-99.11403, 19.43154], [-99.11361, 19.42902], [-99.11297, 19.4265], [-99.1126, 19.42541], [-99.11209, 19.42399], [-99.11095, 19.42147], [-99.11009, 19.4199], [-99.10952, 19.41896], [-99.10776, 19.41644], [-99.10757, 19.41621], [-99.10554, 19.41393], [-99.10505, 19.41344], [-99.10277, 19.41141], [-99.10254, 19.41122], [-99.10002, 19.40946], [-99.09908, 19.40889], [-99.09751, 19.40803], [-99.09499, 19.40689], [-99.09357, 19.40638]], [[-99.08744, 19.42874], [-99.08786, 19.42902], [-99.08996, 19.43112], [-99.09024, 19.43154], [-99.09108, 19.43405], [-99.09108, 19.43657], [-99.09024, 19.43908], [-99.08996, 19.4395], [-99.08786, 19.4416], [-99.08744, 19.44188], [-99.08493, 19.44272], [-99.08241, 19.44272], [-99.0799, 19.44188], [-99.07948, 19.4416], [-99.07738, 19.4395], [-99.0771, 19.43908], [-99.07626, 19.43657], [-99.07626, 19.43405], [-99.0771, 19.43154], [-99.07738, 19.43112], [-99.07948, 19.42902], [-99.0799, 19.42874], [-99.08241, 19.4279], [-99.08493, 19.4279], [-99.08744, 19.42874]]]], "type": "MultiPolygon"}, "properties": {"color": "#e5739d", "zona": "30 a 40 \u00b5g/m\u00b3"}, "type": "Feature"}, {"geometry": {"coordinates": [[[[-99.08786, 19.42902], [-99.08744, 19.42874], [-99.08493, 19.4279], [-99.08241, 19.4279], [-99.0799, 19.42874], [-99.07948, 19.42902], [-99.07738, 19.43112], [-99.0771, 19.43154], [-99.07626, 19.43405], [-99.07626, 19.43657], [-99.0771, 19.43908], [-99.07738, 19.4395], [-99.07948, 19.4416], [-99.0799, 19.44188], [-99.08241, 19.44272], [-99.08493, 19.44272], [-99.08744, 19.44188], [-99.08786, 19.4416], [-99.08996, 19.4395], [-99.09024, 19.43908], [-99.09108, 19.43657], [-99.09108, 19.43405], [-99.09024, 19.43154], [-99.08996, 19.43112], [-99.08786, 19.42902]]]], "type": "MultiPolygon"}, "properties": {"color": "#c2407f", "zona": "40 a 50 \u00b5g/m\u00b3"}, "type": "Feature"}], "type": "FeatureCollection"});
+
         
     
-            var layer_control_811f2f679f21ccaf97785f9006400393_layers = {
+    geo_json_1e2f66cf18745f24e732d6c1906aa479.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["zona"];
+    let aliases = ["PM2.5 simulado:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1e2f66cf18745f24e732d6c1906aa479.addTo(feature_group_cbb63d7217a9e4a061253065145312a0);
+        
+    
+            feature_group_cbb63d7217a9e4a061253065145312a0.addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
+        
+    
+            var layer_control_c5cb96331567e668d756f497e9a8fe86_layers = {
                 base_layers : {
-                    "cartodbpositron" : tile_layer_5fad12495edf8c3a07502a52bad847c2,
+                    "Antes del Evento" : feature_group_d489889fd62160e37b3598b2c0ef457b,
+                    "Durante el Evento" : feature_group_cbb63d7217a9e4a061253065145312a0,
                 },
                 overlays :  {
-                    "Antes del Evento" : heat_map_b26902f1322e82bb6057e4feb4106f74,
-                    "Durante el Evento" : heat_map_feb545479a4774923bcc29ee1cea762e,
                 },
             };
-            let layer_control_811f2f679f21ccaf97785f9006400393 = L.control.layers(
-                layer_control_811f2f679f21ccaf97785f9006400393_layers.base_layers,
-                layer_control_811f2f679f21ccaf97785f9006400393_layers.overlays,
+            let layer_control_c5cb96331567e668d756f497e9a8fe86 = L.control.layers(
+                layer_control_c5cb96331567e668d756f497e9a8fe86_layers.base_layers,
+                layer_control_c5cb96331567e668d756f497e9a8fe86_layers.overlays,
                 {
-  "position": "topright",
-  "collapsed": true,
+  "position": "bottomright",
+  "collapsed": false,
   "autoZIndex": true,
 }
-            ).addTo(map_8ff9f4fe5e67d67fe98809b29e8dd981);
+            ).addTo(map_7dc0f4ff209cd2a1c1cf8904fcd2f115);
 
         
 </script>

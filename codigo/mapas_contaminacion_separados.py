@@ -9,7 +9,7 @@ import pandas as pd
 import numpy as np
 import folium
 from aviso_simulacion import agregar_aviso, CONTAMINACION
-from folium import plugins
+from capa_contornos import agregar_contornos, leyenda, rejilla
 from pathlib import Path
 from datetime import timedelta
 
@@ -22,6 +22,9 @@ MAPAS_DIR = VIZ_DIR / "mapas_contaminacion"
 # Coordenadas del AICM
 AICM_LAT = 19.43531
 AICM_LON = -99.08367
+
+# Mismos intervalos en todos los períodos (µg/m³)
+NIVELES = [10, 20, 30, 40, 50]
 
 # Estaciones del SIMAT
 ESTACIONES_SIMAT = {
@@ -118,46 +121,15 @@ def generar_mapa_periodo(evento, periodo, datos):
         icon=folium.Icon(color='orange', icon='star', prefix='fa')
     ).add_to(mapa)
     
-    # Generar puntos de calor
-    heat_data = []
-    for lat in np.linspace(AICM_LAT - 0.15, AICM_LAT + 0.15, 60):
-        for lon in np.linspace(AICM_LON - 0.15, AICM_LON + 0.15, 60):
-            dist_aicm = np.sqrt((lat - AICM_LAT)**2 + (lon - AICM_LON)**2)
-            dist_venue = np.sqrt((lat - evento['venue_lat'])**2 + (lon - evento['venue_lon'])**2)
-            
-            # Intensidad basada en PM2.5 normalizado (0-150 µg/m³)
-            intensidad_base = pm25_prom / 150.0
-            
-            # Distribución gaussiana
-            intensidad = intensidad_base * (
-                np.exp(-dist_aicm**2 / (2 * 0.06**2)) * 0.5 +
-                np.exp(-dist_venue**2 / (2 * 0.04**2)) * 0.5
-            )
-            
-            # Clip suave
-            intensidad = min(intensidad, 0.95)
-            
-            if intensidad > 0.02:
-                heat_data.append([lat, lon, intensidad])
-    
-    print(f"    {len(heat_data)} puntos generados")
-    
-    # Agregar HeatMap
-    plugins.HeatMap(
-        heat_data,
-        radius=12,
-        blur=8,
-        max_zoom=13,
-        gradient={
-            0.0: 'blue',
-            0.15: 'cyan',
-            0.3: 'lime',
-            0.5: 'yellow',
-            0.7: 'orange',
-            0.85: 'red',
-            1.0: 'darkred'
-        }
-    ).add_to(mapa)
+    # Zonas con el valor del modelo
+    lats, lons = rejilla(AICM_LAT - 0.2, AICM_LAT + 0.2, AICM_LON - 0.2, AICM_LON + 0.2)
+    dist_aicm = np.hypot(lats - AICM_LAT, lons - AICM_LON)
+    dist_venue = np.hypot(lats - evento['venue_lat'], lons - evento['venue_lon'])
+    valores = pm25_prom * (
+        np.exp(-dist_aicm**2 / (2 * 0.06**2)) * 0.5 +
+        np.exp(-dist_venue**2 / (2 * 0.04**2)) * 0.5
+    )
+    agregar_contornos(mapa, lats, lons, valores, NIVELES)
     
     # Leyenda específica del período
     periodos_info = {
@@ -166,23 +138,8 @@ def generar_mapa_periodo(evento, periodo, datos):
         'despues': 'Después del Evento (7 días posteriores)'
     }
     
-    leyenda = f"""
-    <div style="position: fixed; bottom: 50px; left: 50px; width: 280px; 
-                background-color: white; border:2px solid grey; z-index:9999; 
-                font-size:13px; padding: 10px">
-        <b>{periodos_info[periodo]}</b><br>
-        <b>{evento['nombre']}</b><br>
-        PM2.5 promedio: {pm25_prom:.1f} µg/m³<br><br>
-        <b>Escala de Contaminación:</b><br>
-        <i class="fa fa-circle" style="color:blue"></i> Muy Bajo (0-20)<br>
-        <i class="fa fa-circle" style="color:cyan"></i> Bajo (20-40)<br>
-        <i class="fa fa-circle" style="color:lime"></i> Moderado (40-60)<br>
-        <i class="fa fa-circle" style="color:yellow"></i> Alto (60-80)<br>
-        <i class="fa fa-circle" style="color:orange"></i> Muy Alto (80-100)<br>
-        <i class="fa fa-circle" style="color:red"></i> Peligroso (>100)
-    </div>
-    """
-    mapa.get_root().html.add_child(folium.Element(leyenda))
+    mapa.get_root().html.add_child(
+        leyenda(periodos_info[periodo], evento['nombre'], NIVELES))
     
     # Guardar
     nombre = f"mapa_{evento['nombre'].replace(' ', '_')}_{periodo}.html"
