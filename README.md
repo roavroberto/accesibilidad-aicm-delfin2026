@@ -5,7 +5,7 @@
 **[Ver los mapas en línea](https://roavroberto.github.io/accesibilidad-aicm-delfin2026/)**
 
 Proyecto del Programa Delfín 2026, Laboratorio de Inteligencia Artificial Geoespacial, UPIITA-IPN.
-Autores: Roberto Alfonso Rojas Ávila.
+Proyecto original (Delfín 2026): Roberto Alfonso Rojas Ávila. Revisión y reporte 2.0 (diciembre de 2026): Roberto Alfonso Rojas Ávila.
 
 > **Corrección (diciembre de 2026).** Versiones anteriores presentaban como hallazgos cifras de contaminación, viajes y tiempos durante eventos que provienen de **datos simulados**. También incluían conclusiones que los datos no sostienen. Abajo se indica qué es real, qué es simulado y qué se retiró.
 

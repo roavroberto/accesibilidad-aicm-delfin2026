@@ -1,15 +1,15 @@
 # Accesibilidad al AICM en transporte público y efecto del Gran Premio de F1
 
-**Reporte final, versión 2.0** · Borrador para revisión de las dos personas autoras · Diciembre de 2026
+**Reporte final, versión 2.0** · Diciembre de 2026
 
-Roberto Alfonso Rojas Ávila
+Roberto Alfonso Rojas Ávila<br>
 Programa Delfín 2026, Laboratorio de Inteligencia Artificial Geoespacial, UPIITA-IPN
 
-> **Esta versión sustituye a la 1.0 (julio de 2026).** La anterior presentaba como hallazgos resultados obtenidos con datos simulados y conclusiones que los datos no sostienen. La sección 2 indica qué cambia. Pedimos no citar la versión 1.0.
+> **Esta versión sustituye a la 1.0 (julio de 2026).** La anterior presentaba como hallazgos resultados obtenidos con datos simulados y conclusiones que los datos no sostienen. La sección 2 indica qué cambia. La versión 1.0 no debe citarse. Fue un trabajo en equipo; esta revisión y sus resultados nuevos son responsabilidad de quien la firma.
 
 ## 1. Resumen
 
-Estudiamos la accesibilidad al Aeropuerto Internacional de la Ciudad de México (AICM) en transporte público y lo que ocurre a su alrededor durante un evento masivo: el Gran Premio de la Ciudad de México, que se corre en el Autódromo Hermanos Rodríguez.
+Este reporte estudia la accesibilidad al Aeropuerto Internacional de la Ciudad de México (AICM) en transporte público y lo que ocurre a su alrededor durante un evento masivo: el Gran Premio de la Ciudad de México, que se corre en el Autódromo Hermanos Rodríguez.
 
 1. **La distancia al aeropuerto es muy desigual.** En promedio, las paradas de Venustiano Carranza están a 4.2 km en línea recta; las de Cuajimalpa, a 27.5 km.
 2. **Las zonas lejanas también tienen menos servicio programado:** entre semana, 7.6 viajes por hora por parada a 20 km o más del AICM, contra 23.7 a menos de 10 km (3.1 veces menos).
@@ -131,7 +131,7 @@ Los cuatro intervalos incluyen el cero: no se puede afirmar que la carrera empeo
 - **El promedio de tres días puede ocultar picos** de pocas horas.
 - **El clima se descuenta solo de forma indirecta**, con las estaciones lejanas.
 - **Se cuentan entradas al Metro, no personas.** Quien viaja varias veces cuenta varias veces, y no se registran las salidas.
-- **Que Terminal Aérea no cambie no significa que el trayecto tarde lo mismo.** No tenemos mediciones de tiempo de viaje durante la carrera.
+- **Que Terminal Aérea no cambie no significa que el trayecto tarde lo mismo.** No hay mediciones de tiempo de viaje durante la carrera.
 - **La frecuencia es la programada, no la observada.** Además, casi todos los calendarios del GTFS publicado vencían el 31 de diciembre de 2025.
 - **El AICM se representa con un solo punto**, no con cada terminal.
 - **La distancia no es accesibilidad.** Faltan los transbordos, las esperas y el costo.
